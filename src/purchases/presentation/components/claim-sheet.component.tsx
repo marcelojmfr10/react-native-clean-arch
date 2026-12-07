@@ -12,6 +12,7 @@ import { useReceipt } from '@/purchases/presentation/hooks/use-receipt.hook';
 import type { IsoDate } from '@/shared/domain/value-objects/iso-date.value-object';
 import { BottomSheet } from '@/shared/presentation/components/bottom-sheet.component';
 import { PrimaryButton } from '@/shared/presentation/components/button.component';
+import { FieldError } from '@/shared/presentation/components/text-field.component';
 import { Text } from '@/shared/presentation/components/text.component';
 import { formatDate } from '@/shared/presentation/formatters/date.formatter';
 import { formatError } from '@/shared/presentation/formatters/error.formatter';
@@ -74,13 +75,10 @@ export function ClaimSheet({ purchase, today, thresholdDays, onClose }: ClaimShe
           </Text>
         </View>
       </View>
-      {error && (
-        <Text accessibilityLiveRegion="polite" size={13} color="danger">
-          {formatError(error)}
-        </Text>
-      )}
+      {error && <FieldError message={formatError(error)} />}
       <PrimaryButton
         label="Compartir PDF"
+        icon="share"
         disabled={isPending}
         onPress={share}
         style={{ height: 52 }}

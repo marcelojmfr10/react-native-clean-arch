@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
 import { statusAppearance } from '@/purchases/presentation/formatters/purchase.formatter';
-import { Text } from '@/shared/presentation/components/text.component';
+import { IconText } from '@/shared/presentation/components/icon-text.component';
 import { useTheme } from '@/shared/presentation/providers/theme.provider';
 import type { WarrantyStatus } from '@/warranties/domain/entities/warranty.entity';
 
@@ -13,7 +13,7 @@ export function StatusBadge({
   size?: 'small' | 'large';
 }) {
   const { colors } = useTheme();
-  const { label, color, background } = statusAppearance[status];
+  const { label, icon, color, background } = statusAppearance[status];
   const isLarge = size === 'large';
 
   return (
@@ -24,9 +24,15 @@ export function StatusBadge({
         borderRadius: isLarge ? 7 : 6,
         backgroundColor: colors[background],
       }}>
-      <Text font="monoMedium" size={isLarge ? 12 : 11} color={color}>
+      <IconText
+        icon={icon}
+        iconSize={isLarge ? 14 : 12}
+        gap={4}
+        font="monoMedium"
+        size={isLarge ? 12 : 11}
+        color={color}>
         {label}
-      </Text>
+      </IconText>
     </View>
   );
 }

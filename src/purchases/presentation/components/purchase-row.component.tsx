@@ -10,13 +10,16 @@ import { StatusBadge } from '@/purchases/presentation/components/status-badge.co
 import {
   formatDueShort,
   formatPrice,
-  getCategoryCode,
+  getCategoryIcon,
   getStoreName,
 } from '@/purchases/presentation/formatters/purchase.formatter';
 import type { IsoDate } from '@/shared/domain/value-objects/iso-date.value-object';
+import { Icon } from '@/shared/presentation/components/icon.component';
 import { Text } from '@/shared/presentation/components/text.component';
 import { formatDate } from '@/shared/presentation/formatters/date.formatter';
 import { createThemedStyles } from '@/shared/presentation/hooks/use-themed-styles.hook';
+import { useTheme } from '@/shared/presentation/providers/theme.provider';
+import { getReadableColor } from '@/shared/presentation/utils/readable-color';
 
 interface PurchaseRowProps {
   purchase: Purchase;
@@ -29,6 +32,7 @@ interface PurchaseRowProps {
 
 export function PurchaseRow({ purchase, today, thresholdDays, variant, isLast }: PurchaseRowProps) {
   const styles = useStyles();
+  const { colors } = useTheme();
   const { product, category, currentWarranty } = purchase;
   const isCard = variant === 'card';
 
@@ -42,9 +46,10 @@ export function PurchaseRow({ purchase, today, thresholdDays, variant, isLast }:
         pressed && styles.pressed,
       ]}>
       <View style={styles.tile}>
-        <Text font="monoMedium" size={11} color="textSecondary">
-          {getCategoryCode(category)}
-        </Text>
+        <Icon
+          name={getCategoryIcon(category)}
+          color={getReadableColor(category.color, colors.tile)}
+        />
       </View>
       <View style={styles.description}>
         <Text font="sansMedium" numberOfLines={1}>

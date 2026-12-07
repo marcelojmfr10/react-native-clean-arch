@@ -11,7 +11,7 @@ import {
   type Option,
 } from '@/shared/presentation/components/option-picker.component';
 import { Text } from '@/shared/presentation/components/text.component';
-import { Field, TextField } from '@/shared/presentation/components/text-field.component';
+import { Field, FieldError, TextField } from '@/shared/presentation/components/text-field.component';
 import { formatDate } from '@/shared/presentation/formatters/date.formatter';
 import { formatError } from '@/shared/presentation/formatters/error.formatter';
 import { useToast } from '@/shared/presentation/state/toast.state';
@@ -69,13 +69,10 @@ export function ExtendSheet({ purchase, onClose }: { purchase: Purchase; onClose
       <Text font="mono" size={13} color="textSecondary">
         Nuevo vencimiento: {formatDate(addMonths(purchase.currentWarranty.endDate, months))}
       </Text>
-      {error && (
-        <Text accessibilityLiveRegion="polite" size={13} color="danger">
-          {formatError(error)}
-        </Text>
-      )}
+      {error && <FieldError message={formatError(error)} />}
       <PrimaryButton
         label="Agregar extensión"
+        icon="add"
         disabled={isPending}
         onPress={submit}
         style={{ height: 52 }}

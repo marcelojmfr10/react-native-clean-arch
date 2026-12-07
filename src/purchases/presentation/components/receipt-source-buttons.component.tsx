@@ -1,5 +1,6 @@
 import { Pressable } from 'react-native';
 
+import { IconText } from '@/shared/presentation/components/icon-text.component';
 import { Text } from '@/shared/presentation/components/text.component';
 import { createThemedStyles } from '@/shared/presentation/hooks/use-themed-styles.hook';
 
@@ -17,9 +18,9 @@ export function ReceiptSourceButtons({ onCamera, onGallery }: ReceiptSourceButto
         accessibilityRole="button"
         onPress={onCamera}
         style={({ pressed }) => [styles.button, styles.camera, pressed && styles.pressed]}>
-        <Text font="displaySemiBold" size={19} color="onInk">
+        <IconText icon="camera" font="displaySemiBold" size={19} color="onInk">
           Cámara
-        </Text>
+        </IconText>
         <Text size={13} color="onInkSecondary">
           Fotografía el recibo ahora
         </Text>
@@ -28,9 +29,9 @@ export function ReceiptSourceButtons({ onCamera, onGallery }: ReceiptSourceButto
         accessibilityRole="button"
         onPress={onGallery}
         style={({ pressed }) => [styles.button, styles.gallery, pressed && styles.pressed]}>
-        <Text font="displaySemiBold" size={19}>
+        <IconText icon="gallery" font="displaySemiBold" size={19}>
           Galería
-        </Text>
+        </IconText>
         <Text size={13} color="textMuted">
           Elige una foto guardada
         </Text>

@@ -2,6 +2,7 @@ import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Pressable, View } from 'react-native';
 
+import { getCategoryIcon } from '@/purchases/presentation/formatters/purchase.formatter';
 import { useCategories } from '@/purchases/presentation/hooks/use-categories.hook';
 import { useRegisterPurchase } from '@/purchases/presentation/hooks/use-purchase-mutations.hook';
 import {
@@ -14,15 +15,19 @@ import { useSettings } from '@/settings/presentation/hooks/use-settings.hook';
 import { addMonths } from '@/shared/domain/value-objects/iso-date.value-object';
 import { PrimaryButton, TextButton } from '@/shared/presentation/components/button.component';
 import { DateField } from '@/shared/presentation/components/date-field.component';
+import { Icon } from '@/shared/presentation/components/icon.component';
+import { IconText } from '@/shared/presentation/components/icon-text.component';
 import { ChipPicker, MonthsPicker } from '@/shared/presentation/components/option-picker.component';
 import { ScrollScreen } from '@/shared/presentation/components/screen.component';
 import { FieldError, TextField } from '@/shared/presentation/components/text-field.component';
 import { Text } from '@/shared/presentation/components/text.component';
+import type { IconName } from '@/shared/presentation/constants/icon.constants';
 import { formatDate } from '@/shared/presentation/formatters/date.formatter';
 import { formatError } from '@/shared/presentation/formatters/error.formatter';
 import { hasDecimals, parseMoney } from '@/shared/presentation/formatters/money.formatter';
 import { createThemedStyles } from '@/shared/presentation/hooks/use-themed-styles.hook';
 import { useToday } from '@/shared/presentation/hooks/use-today.hook';
+import { useTheme } from '@/shared/presentation/providers/theme.provider';
 import { closeAll } from '@/shared/presentation/utils/navigation';
 
 const minMonths = 1;
@@ -79,26 +84,28 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
         <View style={styles.header}>
           <TextButton
             label="Cancelar"
+            icon="close"
             font="sans"
             size={15}
             color="textSecondary"
             onPress={closeAll}
-            style={styles.side}
+            style={styles.cancel}
           />
-          <Text accessibilityRole="header" font="displaySemiBold" size={17}>
+          <Text accessibilityRole="header" font="displaySemiBold" size={17} style={styles.title}>
             Registrar compra
           </Text>
-          <View style={styles.side} />
+          <View style={styles.spacer} />
         </View>
         {draft.photoUri && (
           <View style={styles.banner}>
-            <Text size={13} color="accent">
+            <IconText icon="info" size={13} color="accent">
               Guardaremos la foto del recibo con esta compra. Completa los datos.
-            </Text>
+            </IconText>
           </View>
         )}
         <TextField
           label="Producto"
+          icon="product"
           placeholder="Ej. Hervidor eléctrico"
           value={draft.productName}
           error={errors.productName}
@@ -106,6 +113,7 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
         />
         <TextField
           label="Tienda"
+          icon="store"
           placeholder="Ej. Falabella"
           value={draft.storeName}
           error={errors.storeName}
@@ -113,6 +121,7 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
         />
         <DateField
           label="Fecha de compra"
+          icon="calendar"
           value={draft.purchaseDate}
           max={today}
           error={errors.purchaseDate}
@@ -120,6 +129,7 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
         />
         <TextField
           label="Precio"
+          icon="money"
           placeholder="0"
           inputMode={hasDecimals(currency) ? 'decimal' : 'numeric'}
           value={draft.price}
@@ -131,7 +141,11 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
             Categoría
           </Text>
           <ChipPicker<string | undefined>
-            options={categories.map(({ id, name }) => ({ value: id, label: name }))}
+            options={categories.map((category) => ({
+              value: category.id,
+              label: category.name,
+              icon: getCategoryIcon(category),
+            }))}
             value={draft.categoryId}
             onChange={(categoryId) => change({ categoryId })}
           />
@@ -143,7 +157,7 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
           </Text>
           <View style={styles.stepper}>
             <StepButton
-              symbol="−"
+              icon="remove"
               label="Un mes menos"
               onPress={() => changeMonths(draft.warrantyMonths - 1)}
             />
@@ -154,7 +168,7 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
               </Text>
             </Text>
             <StepButton
-              symbol="+"
+              icon="add"
               label="Un mes más"
               onPress={() => changeMonths(draft.warrantyMonths + 1)}
             />
@@ -169,6 +183,7 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
         {error && <FieldError message={formatError(error)} />}
         <PrimaryButton
           label="Guardar compra"
+          icon="save"
           disabled={isPending}
           onPress={save}
           style={styles.save}
@@ -179,13 +194,14 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
 }
 
 interface StepButtonProps {
-  symbol: string;
+  icon: IconName;
   label: string;
   onPress: () => void;
 }
 
-function StepButton({ symbol, label, onPress }: StepButtonProps) {
+function StepButton({ icon, label, onPress }: StepButtonProps) {
   const styles = useStyles();
+  const { colors } = useTheme();
 
   return (
     <Pressable
@@ -193,15 +209,18 @@ function StepButton({ symbol, label, onPress }: StepButtonProps) {
       accessibilityLabel={label}
       onPress={onPress}
       style={({ pressed }) => [styles.step, pressed && styles.pressed]}>
-      <Text size={20}>{symbol}</Text>
+      <Icon name={icon} color={colors.text} />
     </Pressable>
   );
 }
 
 const useStyles = createThemedStyles((colors) => ({
   container: { flex: 1, backgroundColor: colors.background },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  side: { minWidth: 60, paddingVertical: 8 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
+  cancel: { paddingVertical: 8 },
+  title: { flexShrink: 0 },
+  // Mide lo mismo que Cancelar para centrar el título y cede su espacio en pantallas angostas.
+  spacer: { width: 84, flexShrink: 1 },
   banner: {
     paddingVertical: 11,
     paddingHorizontal: 13,

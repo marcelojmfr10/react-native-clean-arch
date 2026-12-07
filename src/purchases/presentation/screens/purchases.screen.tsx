@@ -8,6 +8,7 @@ import { EmptyMessage } from '@/purchases/presentation/components/empty-message.
 import { PurchaseRow } from '@/purchases/presentation/components/purchase-row.component';
 import {
   formatPurchaseCount,
+  getCategoryIcon,
   statusAppearance,
 } from '@/purchases/presentation/formatters/purchase.formatter';
 import { useCategories } from '@/purchases/presentation/hooks/use-categories.hook';
@@ -15,7 +16,7 @@ import { usePurchases } from '@/purchases/presentation/hooks/use-purchases.hook'
 import { usePurchaseFilters } from '@/purchases/presentation/state/purchase-filters.state';
 import { useSettings } from '@/settings/presentation/hooks/use-settings.hook';
 import { TextButton } from '@/shared/presentation/components/button.component';
-import { SearchIcon } from '@/shared/presentation/components/icons.component';
+import { Icon } from '@/shared/presentation/components/icon.component';
 import {
   ChipPicker,
   SegmentedControl,
@@ -64,7 +65,7 @@ export function PurchasesScreen() {
     <View style={styles.header}>
       <ScreenTitle>Compras</ScreenTitle>
       <View style={styles.search}>
-        <SearchIcon color={colors.textMuted} />
+        <Icon name="search" color={colors.textMuted} />
         <TextInput
           accessibilityLabel="Buscar producto o tienda"
           placeholder="Buscar producto o tienda"
@@ -85,7 +86,13 @@ export function PurchasesScreen() {
         <Overline>Categoría</Overline>
         <ChipPicker
           scroll
-          options={[anyOption, ...categories.map(toOption)]}
+          options={[
+            anyOption,
+            ...categories.map((category) => ({
+              ...toOption(category),
+              icon: getCategoryIcon(category),
+            })),
+          ]}
           value={filters.categoryId}
           onChange={(categoryId) => update({ categoryId })}
         />
@@ -101,7 +108,9 @@ export function PurchasesScreen() {
         <Text size={13} color="textMuted">
           {formatPurchaseCount(results.length)}
         </Text>
-        {hasFilters && <TextButton label="Limpiar filtros" size={13} onPress={clear} />}
+        {hasFilters && (
+          <TextButton label="Limpiar filtros" icon="clearFilters" size={13} onPress={clear} />
+        )}
       </View>
     </View>
   );
@@ -117,7 +126,7 @@ export function PurchasesScreen() {
         ListHeaderComponent={header}
         ListEmptyComponent={
           isPending ? undefined : (
-            <EmptyMessage>
+            <EmptyMessage icon={purchases.length === 0 ? 'empty' : 'notFound'}>
               {purchases.length === 0
                 ? 'Aún no tienes compras. Toca + para registrar la primera.'
                 : 'Ninguna compra coincide con estos filtros.'}
@@ -159,5 +168,11 @@ const useStyles = createThemedStyles((colors) => ({
   },
   chips: { gap: 8 },
   storeLabel: { marginTop: 4 },
-  results: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  // La altura del icono se reserva para que la lista no se mueva al filtrar.
+  results: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    minHeight: 20,
+  },
 }));

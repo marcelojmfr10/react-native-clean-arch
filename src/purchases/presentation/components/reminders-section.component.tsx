@@ -37,6 +37,7 @@ export function RemindersSection({ purchase, today }: { purchase: Purchase; toda
           return (
             <SwitchRow
               key={offsetDays}
+              icon="reminder"
               isMonoDetail
               isLast={index === reminderOffsetOptions.length - 1}
               label={`${offsetDays} días antes`}

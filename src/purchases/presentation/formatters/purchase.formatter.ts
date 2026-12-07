@@ -1,5 +1,6 @@
 import type { Category } from '@/categories/domain/entities/category.entity';
 import type { Purchase } from '@/purchases/domain/entities/purchase.entity';
+import { Icons, type IconName } from '@/shared/presentation/constants/icon.constants';
 import type { ThemeColor } from '@/shared/presentation/constants/theme.constants';
 import { formatMoney } from '@/shared/presentation/formatters/money.formatter';
 import type {
@@ -10,11 +11,16 @@ import type {
 
 export const statusAppearance: Record<
   WarrantyStatus,
-  { label: string; color: ThemeColor; background: ThemeColor }
+  { label: string; icon: IconName; color: ThemeColor; background: ThemeColor }
 > = {
-  active: { label: 'Vigente', color: 'accent', background: 'accentSoft' },
-  expiring: { label: 'Por vencer', color: 'warning', background: 'warningSoft' },
-  expired: { label: 'Vencida', color: 'danger', background: 'dangerSoft' },
+  active: { label: 'Vigente', icon: 'active', color: 'accent', background: 'accentSoft' },
+  expiring: {
+    label: 'Por vencer',
+    icon: 'expiring',
+    color: 'warning',
+    background: 'warningSoft',
+  },
+  expired: { label: 'Vencida', icon: 'expired', color: 'danger', background: 'dangerSoft' },
 };
 
 export const warrantyColors: Record<WarrantyType, ThemeColor> = {
@@ -29,9 +35,17 @@ export function getWarrantyLabel({ type, provider }: Warranty): string {
   return type === 'extended' ? `Póliza · ${provider}` : 'Meses extra';
 }
 
-// Electrodomésticos → ELE
-export function getCategoryCode({ name }: Category): string {
-  return name.slice(0, 3).toUpperCase();
+const categoryIcons = [
+  'technology',
+  'appliances',
+  'home',
+  'tools',
+  'sports',
+] as const satisfies IconName[];
+
+// La categoría guarda el nombre de un SF Symbol, que solo existe en iOS.
+export function getCategoryIcon({ icon }: Pick<Category, 'icon'>): IconName {
+  return categoryIcons.find((name) => Icons[name].ios === icon) ?? 'other';
 }
 
 export function formatPrice({ product }: Purchase): string {

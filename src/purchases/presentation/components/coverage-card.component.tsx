@@ -87,7 +87,7 @@ export function CoverageCard({ purchase, today, thresholdDays, onExtend }: Cover
           </View>
         ))}
       </View>
-      <DashedButton label="+ Extender garantía" onPress={onExtend} />
+      <DashedButton label="Extender garantía" icon="add" onPress={onExtend} />
     </Card>
   );
 }

@@ -1,7 +1,12 @@
 import { expect, test } from 'vitest';
 
+import { systemCategories } from '@/categories/domain/value-objects/system-categories.value-object';
 import { formatClaimDocument } from '@/purchases/presentation/formatters/claim-document.formatter';
-import { formatDueLong, formatDueShort } from '@/purchases/presentation/formatters/purchase.formatter';
+import {
+  formatDueLong,
+  formatDueShort,
+  getCategoryIcon,
+} from '@/purchases/presentation/formatters/purchase.formatter';
 
 import { createTestPurchase } from '../../test-purchases';
 
@@ -15,6 +20,21 @@ test.each([
 ])('con %i días restantes muestra "%s" y "%s"', (daysLeft, short, long) => {
   expect(formatDueShort(daysLeft)).toBe(short);
   expect(formatDueLong(daysLeft)).toBe(long);
+});
+
+test('cada categoría del sistema tiene su propio icono', () => {
+  expect(systemCategories.map(getCategoryIcon)).toEqual([
+    'technology',
+    'appliances',
+    'home',
+    'tools',
+    'sports',
+    'other',
+  ]);
+});
+
+test('una categoría con un icono desconocido usa el de Otros', () => {
+  expect(getCategoryIcon({ icon: 'gift' })).toBe('other');
 });
 
 test('el documento de reclamo no interpreta como HTML lo que escribió el usuario', () => {

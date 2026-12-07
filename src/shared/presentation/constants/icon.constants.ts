@@ -1,0 +1,52 @@
+import type { SymbolViewProps } from 'expo-symbols';
+
+// Cada icono con su símbolo por plataforma: SF Symbols en iOS y Material Symbols en Android y web.
+// En iOS solo se usan símbolos disponibles desde la versión 16.4, la mínima de la app.
+export const Icons = {
+  summary: { ios: 'house', android: 'home', web: 'home' },
+  purchases: { ios: 'list.bullet.rectangle', android: 'receipt_long', web: 'receipt_long' },
+  settings: { ios: 'gearshape', android: 'settings', web: 'settings' },
+  add: { ios: 'plus', android: 'add', web: 'add' },
+  remove: { ios: 'minus', android: 'remove', web: 'remove' },
+  close: { ios: 'xmark', android: 'close', web: 'close' },
+  back: { ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' },
+  search: { ios: 'magnifyingglass', android: 'search', web: 'search' },
+  camera: { ios: 'camera', android: 'photo_camera', web: 'photo_camera' },
+  gallery: { ios: 'photo.on.rectangle', android: 'photo_library', web: 'photo_library' },
+  edit: { ios: 'pencil', android: 'edit', web: 'edit' },
+  save: { ios: 'checkmark', android: 'check', web: 'check' },
+  delete: { ios: 'trash', android: 'delete', web: 'delete' },
+  document: { ios: 'doc.richtext', android: 'picture_as_pdf', web: 'picture_as_pdf' },
+  share: { ios: 'square.and.arrow.up', android: 'share', web: 'share' },
+  clearFilters: {
+    ios: 'line.3.horizontal.decrease.circle',
+    android: 'filter_alt_off',
+    web: 'filter_alt_off',
+  },
+  active: { ios: 'checkmark.shield', android: 'verified_user', web: 'verified_user' },
+  expiring: { ios: 'clock', android: 'schedule', web: 'schedule' },
+  expired: { ios: 'xmark.shield', android: 'gpp_bad', web: 'gpp_bad' },
+  calendar: { ios: 'calendar', android: 'event', web: 'event' },
+  reminder: { ios: 'bell', android: 'notifications', web: 'notifications' },
+  empty: { ios: 'tray', android: 'inbox', web: 'inbox' },
+  notFound: { ios: 'magnifyingglass', android: 'search_off', web: 'search_off' },
+  error: { ios: 'exclamationmark.circle', android: 'error', web: 'error' },
+  info: { ios: 'info.circle', android: 'info', web: 'info' },
+  money: { ios: 'banknote', android: 'payments', web: 'payments' },
+  theme: { ios: 'circle.lefthalf.filled', android: 'contrast', web: 'contrast' },
+  light: { ios: 'sun.max', android: 'light_mode', web: 'light_mode' },
+  dark: { ios: 'moon', android: 'dark_mode', web: 'dark_mode' },
+  backup: { ios: 'arrow.up.doc', android: 'upload', web: 'upload' },
+  restore: { ios: 'square.and.arrow.down', android: 'download', web: 'download' },
+  samples: { ios: 'arrow.counterclockwise', android: 'restart_alt', web: 'restart_alt' },
+  product: { ios: 'tag', android: 'sell', web: 'sell' },
+  store: { ios: 'bag', android: 'storefront', web: 'storefront' },
+  technology: { ios: 'laptopcomputer', android: 'laptop_mac', web: 'laptop_mac' },
+  appliances: { ios: 'refrigerator', android: 'kitchen', web: 'kitchen' },
+  home: { ios: 'sofa', android: 'chair', web: 'chair' },
+  tools: { ios: 'hammer', android: 'construction', web: 'construction' },
+  sports: { ios: 'bicycle', android: 'pedal_bike', web: 'pedal_bike' },
+  other: { ios: 'shippingbox', android: 'package_2', web: 'package_2' },
+} as const satisfies Record<string, SymbolViewProps['name']>;
+
+export type IconName = keyof typeof Icons;
