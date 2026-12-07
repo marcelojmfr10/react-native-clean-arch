@@ -105,6 +105,7 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
         )}
         <TextField
           label="Producto"
+          icon="product"
           placeholder="Ej. Hervidor eléctrico"
           value={draft.productName}
           error={errors.productName}
@@ -112,6 +113,7 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
         />
         <TextField
           label="Tienda"
+          icon="store"
           placeholder="Ej. Falabella"
           value={draft.storeName}
           error={errors.storeName}
@@ -119,6 +121,7 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
         />
         <DateField
           label="Fecha de compra"
+          icon="calendar"
           value={draft.purchaseDate}
           max={today}
           error={errors.purchaseDate}
@@ -126,6 +129,7 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
         />
         <TextField
           label="Precio"
+          icon="money"
           placeholder="0"
           inputMode={hasDecimals(currency) ? 'decimal' : 'numeric'}
           value={draft.price}

@@ -23,14 +23,14 @@ function toIsoDate(date: Date): IsoDate {
 }
 
 // En Android el calendario es un diálogo; en iOS se despliega bajo el campo.
-export function DateField({ label, error, value, max, onChange }: DateFieldProps) {
+export function DateField({ label, icon, error, value, max, onChange }: DateFieldProps) {
   const styles = useFieldStyles();
   const { colors, scheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const text = value.split('-').reverse().join('/');
 
   return (
-    <Field label={label} error={error}>
+    <Field label={label} icon={icon} error={error}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${label}: ${text}`}

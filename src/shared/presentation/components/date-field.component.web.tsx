@@ -5,7 +5,7 @@ import { Field, useFieldStyles } from '@/shared/presentation/components/text-fie
 import { useTheme } from '@/shared/presentation/providers/theme.provider';
 
 // En web se usa el selector de fecha del navegador.
-export function DateField({ label, error, value, max, onChange }: DateFieldProps) {
+export function DateField({ label, icon, error, value, max, onChange }: DateFieldProps) {
   const styles = useFieldStyles();
   const { scheme } = useTheme();
   const { paddingHorizontal, ...input } = {
@@ -14,7 +14,7 @@ export function DateField({ label, error, value, max, onChange }: DateFieldProps
   };
 
   return (
-    <Field label={label} error={error}>
+    <Field label={label} icon={icon} error={error}>
       <input
         type="date"
         aria-label={label}
