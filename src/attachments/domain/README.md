@@ -1,3 +1,3 @@
 # Dominio
 
-Esta carpeta reúne la entidad Attachment y sus reglas. Existe para mantenerlas independientes de React, Expo, SQLite o cualquier otra herramienta.
+Esta carpeta reúne la entidad Attachment, sus reglas y el contrato de su repositorio. Existe para mantenerlas independientes de React, Expo, SQLite o cualquier otra herramienta.
