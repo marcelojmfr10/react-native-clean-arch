@@ -1,5 +1,6 @@
 import { vi } from 'vitest';
 
+import type { StoredFile } from '@/attachments/domain/services/file.storage';
 import type { Product } from '@/products/domain/entities/product.entity';
 import type { Reminder } from '@/reminders/domain/entities/reminder.entity';
 import type { IsoDate } from '@/shared/domain/value-objects/iso-date.value-object';
@@ -24,3 +25,17 @@ export const createNotificationSchedulerSpy = () => {
     cancel: vi.fn(async (_notificationId: string): Promise<void> => undefined),
   };
 };
+
+// Guarda cada archivo como stored/<nombre>.
+export const createFileStorageSpy = () => ({
+  save: vi.fn(
+    async (_sourceUri: string, fileName: string): Promise<StoredFile> => ({
+      uri: `stored/${fileName}`,
+      mimeType: 'image/jpeg',
+      sizeBytes: 1024,
+    }),
+  ),
+  resolve: vi.fn((uri: string) => `file:///docs/${uri}`),
+  readAsDataUrl: vi.fn(async (uri: string) => `data:image/jpeg;base64,${uri}`),
+  delete: vi.fn(async (_uri: string): Promise<void> => undefined),
+});

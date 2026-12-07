@@ -1,65 +1,92 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
+const ink = (alpha: number) => `rgba(27, 26, 23, ${alpha})`;
 
-import '@/shared/presentation/global.css';
+const lightColors = {
+  background: '#F4F1EA',
+  card: '#FFFDF8',
+  tabBar: 'rgba(255, 253, 248, 0.88)',
 
-import { Platform } from 'react-native';
+  text: '#1B1A17',
+  textSecondary: '#4A473F',
+  textMuted: '#6E6A60',
 
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+  // Superficies oscuras: tarjeta principal, botones y opción elegida.
+  ink: '#1B1A17',
+  onInk: '#F4F1EA',
+  onInkSecondary: '#CFC9BB',
+  onInkMuted: '#B9B3A5',
+
+  accent: '#22694C',
+  accentSoft: '#DCEBDF',
+  warning: '#8A5208',
+  warningSoft: '#F6E5C4',
+  danger: '#9A3523',
+  dangerSoft: '#F2DAD3',
+  dangerBorder: '#B5432F',
+
+  // Barras de cobertura y de estados.
+  green: '#7FBF9B',
+  amber: '#E7A93F',
+  coral: '#D9735E',
+
+  tile: '#ECE7DC',
+  segment: '#E9E4D9',
+  segmentOnCard: '#EFEBE2',
+  switchOff: '#D6D0C3',
+  switchKnob: '#FFFFFF',
+
+  paper: '#FFFFFF',
+  paperLine: '#EEEEEE',
+
+  divider: ink(0.06),
+  cardBorder: ink(0.08),
+  softBorder: ink(0.1),
+  inputBorder: ink(0.15),
+  dashedBorder: ink(0.3),
+  handle: ink(0.2),
+  backdrop: ink(0.4),
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type ThemeColor = keyof typeof lightColors;
+export type ThemeColors = Record<ThemeColor, string>;
+export type ColorScheme = 'light' | 'dark';
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
+// El tema oscuro del prototipo es el claro con el filtro invert(.92) hue-rotate(180deg). Aquí se
+// aplica el mismo cálculo a cada color; la transparencia no cambia.
+function toDarkColor(color: string): string {
+  const [red, green, blue, alpha = 1] = color.startsWith('#')
+    ? [1, 3, 5].map((start) => parseInt(color.slice(start, start + 2), 16))
+    : (color.match(/[\d.]+/g) ?? []).map(Number);
+  const [r, g, b] = [red, green, blue].map((channel) => 0.92 * 255 - 0.84 * channel);
+  const rotated = [
+    -0.574 * r + 1.43 * g + 0.144 * b,
+    0.426 * r + 0.43 * g + 0.144 * b,
+    0.426 * r + 1.43 * g - 0.856 * b,
+  ].map((channel) => Math.round(Math.min(255, Math.max(0, channel))));
 
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
+  return `rgba(${rotated.join(', ')}, ${alpha})`;
+}
+
+export const Colors: Record<ColorScheme, ThemeColors> = {
+  light: lightColors,
+  dark: Object.fromEntries(
+    Object.entries(lightColors).map(([name, color]) => [name, toDarkColor(color)]),
+  ) as ThemeColors,
+};
+
+// En React Native cada peso es una familia distinta. Se cargan en src/app/_layout.tsx.
+export const Fonts = {
+  sans: 'Geist_400Regular',
+  sansMedium: 'Geist_500Medium',
+  mono: 'GeistMono_400Regular',
+  monoMedium: 'GeistMono_500Medium',
+  displaySemiBold: 'BricolageGrotesque_600SemiBold',
+  display: 'BricolageGrotesque_700Bold',
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export type FontName = keyof typeof Fonts;
+
+export const ScreenPadding = 20;
+// Espacio que deja libre la barra de pestañas flotante.
+export const TabBarSpace = 120;
+// En pantallas anchas el contenido no crece más que un teléfono grande.
+export const MaxContentWidth = 480;

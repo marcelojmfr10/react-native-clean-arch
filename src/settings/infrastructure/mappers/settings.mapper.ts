@@ -11,6 +11,7 @@ export type SettingsRow = {
   notifications_enabled: number;
   theme: Theme;
   expiring_threshold_days: number;
+  default_warranty_months: number;
 };
 
 // La tabla solo admite esta fila.
@@ -24,6 +25,7 @@ export function toSettings(row: SettingsRow): Settings {
     notificationsEnabled: row.notifications_enabled === 1,
     theme: row.theme,
     expiringThresholdDays: row.expiring_threshold_days,
+    defaultWarrantyMonths: row.default_warranty_months,
   });
 }
 
@@ -36,5 +38,6 @@ export function toSettingsRow(settings: Settings): SettingsRow {
     notifications_enabled: settings.notificationsEnabled ? 1 : 0,
     theme: settings.theme,
     expiring_threshold_days: settings.expiringThresholdDays,
+    default_warranty_months: settings.defaultWarrantyMonths,
   };
 }

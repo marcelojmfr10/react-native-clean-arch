@@ -119,4 +119,7 @@ export const migrations: readonly string[] = [
     expiring_threshold_days INTEGER NOT NULL
   );
   `,
+  `
+  ALTER TABLE settings ADD COLUMN default_warranty_months INTEGER NOT NULL DEFAULT 12;
+  `,
 ];

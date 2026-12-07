@@ -42,6 +42,7 @@ describe('SyncRemindersUseCase', () => {
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty());
+    await saveSettings({ reminderOffsetsDays: [30, 7, 1] });
   });
 
   const saveSettings = (data: Partial<CreateSettingsData>) =>
@@ -58,7 +59,7 @@ describe('SyncRemindersUseCase', () => {
     );
 
   // La garantía de prueba vence el 2027-01-10.
-  test('programa los recordatorios de la configuración por defecto', async () => {
+  test('programa los recordatorios de la configuración', async () => {
     await useCase.execute();
 
     await expect(findReminders()).resolves.toEqual([

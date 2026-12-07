@@ -15,6 +15,7 @@ const validData: CreateSettingsData = {
   notificationsEnabled: true,
   theme: 'system',
   expiringThresholdDays: 30,
+  defaultWarrantyMonths: 12,
 };
 
 describe('Settings Entity', () => {
@@ -26,7 +27,12 @@ describe('Settings Entity', () => {
   });
 
   test('ofrece una configuración por defecto', () => {
-    expect({ ...Settings.createDefault() }).toEqual(validData);
+    expect({ ...Settings.createDefault() }).toEqual({
+      ...validData,
+      currency: 'CLP',
+      locale: 'es-CL',
+      reminderOffsetsDays: [30, 7],
+    });
   });
 
   test('conserva las notificaciones desactivadas', () => {
@@ -95,6 +101,12 @@ describe('Settings Entity', () => {
       );
     },
   );
+
+  test('rechaza una garantía por defecto de 0 meses', () => {
+    expect(() => Settings.create({ ...validData, defaultWarrantyMonths: 0 })).toThrow(
+      new ValidationError('El defaultWarrantyMonths debe ser un número entero entre 1 y 240'),
+    );
+  });
 
   test('impide modificar sus datos en ejecución', () => {
     const settings = Settings.create(validData);

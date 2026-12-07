@@ -16,6 +16,7 @@ const row: SettingsRow = {
   notifications_enabled: 1,
   theme: 'dark',
   expiring_threshold_days: 30,
+  default_warranty_months: 24,
 };
 
 const settings = Settings.create({
@@ -25,6 +26,7 @@ const settings = Settings.create({
   notificationsEnabled: true,
   theme: 'dark',
   expiringThresholdDays: 30,
+  defaultWarrantyMonths: 24,
 });
 
 describe('Settings Mapper', () => {

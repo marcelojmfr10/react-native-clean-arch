@@ -1,3 +1,3 @@
 # Settings
 
-Módulo del contexto de configuración de la aplicación. Por ahora contiene las capas domain, application e infrastructure.
+Módulo del contexto de configuración de la aplicación. Contiene las capas domain, application, infrastructure y presentation.

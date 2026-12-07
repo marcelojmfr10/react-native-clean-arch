@@ -14,6 +14,7 @@ const createSettings = (data: Partial<CreateSettingsData> = {}) =>
     notificationsEnabled: true,
     theme: 'system',
     expiringThresholdDays: 30,
+    defaultWarrantyMonths: 12,
     ...data,
   });
 

@@ -11,6 +11,9 @@ import type { Warranty } from '@/warranties/domain/entities/warranty.entity';
 const reminderStatuses = ['scheduled', 'sent', 'cancelled'] as const;
 export type ReminderStatus = (typeof reminderStatuses)[number];
 
+// Avisos que el usuario puede activar o desactivar, en días antes del vencimiento.
+export const reminderOffsetOptions: readonly number[] = [30, 7];
+
 export interface CreateReminderData {
   id: string;
   warrantyId: string;
