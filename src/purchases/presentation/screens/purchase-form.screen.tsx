@@ -89,12 +89,12 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
             size={15}
             color="textSecondary"
             onPress={closeAll}
-            style={styles.side}
+            style={styles.cancel}
           />
-          <Text accessibilityRole="header" font="displaySemiBold" size={17}>
+          <Text accessibilityRole="header" font="displaySemiBold" size={17} style={styles.title}>
             Registrar compra
           </Text>
-          <View style={styles.side} />
+          <View style={styles.spacer} />
         </View>
         {draft.photoUri && (
           <View style={styles.banner}>
@@ -216,9 +216,11 @@ function StepButton({ icon, label, onPress }: StepButtonProps) {
 
 const useStyles = createThemedStyles((colors) => ({
   container: { flex: 1, backgroundColor: colors.background },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  // Los dos lados miden lo mismo para que el título quede centrado.
-  side: { flex: 1, paddingVertical: 8 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
+  cancel: { paddingVertical: 8 },
+  title: { flexShrink: 0 },
+  // Mide lo mismo que Cancelar para centrar el título y cede su espacio en pantallas angostas.
+  spacer: { width: 84, flexShrink: 1 },
   banner: {
     paddingVertical: 11,
     paddingHorizontal: 13,
