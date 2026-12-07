@@ -1,7 +1,11 @@
 import { View } from 'react-native';
 
 import type { PurchaseSummary } from '@/purchases/domain/value-objects/purchase-summary.value-object';
-import { formatPurchaseCount } from '@/purchases/presentation/formatters/purchase.formatter';
+import {
+  formatPurchaseCount,
+  statusAppearance,
+} from '@/purchases/presentation/formatters/purchase.formatter';
+import { IconText } from '@/shared/presentation/components/icon-text.component';
 import { Overline, Text } from '@/shared/presentation/components/text.component';
 import { formatMoney } from '@/shared/presentation/formatters/money.formatter';
 import { createThemedStyles } from '@/shared/presentation/hooks/use-themed-styles.hook';
@@ -13,11 +17,11 @@ export function SummaryCard({ summary }: { summary: PurchaseSummary }) {
   const { active, expiring, expired } = summary.countByStatus;
   const covered = active + expiring;
   const [mainAmount, ...otherAmounts] = summary.protectedAmounts;
-  const bars = [
-    { count: active, color: colors.green },
-    { count: expiring, color: colors.amber },
-    { count: expired, color: colors.coral },
-  ];
+  const statuses = [
+    { status: 'active', count: active, name: 'vigentes', bar: 'green', color: 'onInkSecondary' },
+    { status: 'expiring', count: expiring, name: 'por vencer', bar: 'amber', color: 'amber' },
+    { status: 'expired', count: expired, name: 'vencidas', bar: 'coral', color: 'coral' },
+  ] as const;
 
   return (
     <View style={styles.card}>
@@ -44,21 +48,26 @@ export function SummaryCard({ summary }: { summary: PurchaseSummary }) {
       </Text>
       <View style={styles.bars}>
         {summary.total === 0 && <View style={[styles.bar, styles.emptyBar]} />}
-        {bars.map(
-          ({ count, color }) =>
-            count > 0 && <View key={color} style={{ flex: count, backgroundColor: color }} />,
+        {statuses.map(
+          ({ status, count, bar }) =>
+            count > 0 && (
+              <View key={status} style={{ flex: count, backgroundColor: colors[bar] }} />
+            ),
         )}
       </View>
       <View style={styles.legend}>
-        <Text font="mono" size={12} color="onInkSecondary">
-          ● {active} vigentes
-        </Text>
-        <Text font="mono" size={12} color="amber">
-          ● {expiring} por vencer
-        </Text>
-        <Text font="mono" size={12} color="coral">
-          ● {expired} vencidas
-        </Text>
+        {statuses.map(({ status, count, name, color }) => (
+          <IconText
+            key={status}
+            icon={statusAppearance[status].icon}
+            iconSize={14}
+            gap={4}
+            font="mono"
+            size={12}
+            color={color}>
+            {count} {name}
+          </IconText>
+        ))}
       </View>
     </View>
   );

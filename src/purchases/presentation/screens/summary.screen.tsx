@@ -13,8 +13,10 @@ import { usePurchaseFilters } from '@/purchases/presentation/state/purchase-filt
 import { useSettings } from '@/settings/presentation/hooks/use-settings.hook';
 import { TextButton } from '@/shared/presentation/components/button.component';
 import { Card } from '@/shared/presentation/components/card.component';
+import { IconText } from '@/shared/presentation/components/icon-text.component';
 import { ScrollScreen } from '@/shared/presentation/components/screen.component';
 import { Overline, ScreenTitle, Text } from '@/shared/presentation/components/text.component';
+import type { IconName } from '@/shared/presentation/constants/icon.constants';
 import { TabBarSpace, type ThemeColor } from '@/shared/presentation/constants/theme.constants';
 import { formatDate } from '@/shared/presentation/formatters/date.formatter';
 import { createThemedStyles } from '@/shared/presentation/hooks/use-themed-styles.hook';
@@ -48,8 +50,17 @@ export function SummaryScreen() {
       </View>
       <SummaryCard summary={summary} />
       <View style={styles.stats}>
-        <Stat value={summary.expiringThisMonth} label="vencen este mes" color="warning" />
-        <Stat value={summary.upcomingReminders} label="avisos en los próximos 30 días" />
+        <Stat
+          icon="calendar"
+          value={summary.expiringThisMonth}
+          label="vencen este mes"
+          color="warning"
+        />
+        <Stat
+          icon="reminder"
+          value={summary.upcomingReminders}
+          label="avisos en los próximos 30 días"
+        />
       </View>
       <View style={styles.sectionHeader}>
         <Text accessibilityRole="header" font="displaySemiBold" size={19}>
@@ -82,14 +93,21 @@ export function SummaryScreen() {
   );
 }
 
-function Stat({ value, label, color }: { value: number; label: string; color?: ThemeColor }) {
+interface StatProps {
+  icon: IconName;
+  value: number;
+  label: string;
+  color?: ThemeColor;
+}
+
+function Stat({ icon, value, label, color }: StatProps) {
   const styles = useStyles();
 
   return (
     <Card style={styles.stat}>
-      <Text font="monoMedium" size={32} color={color} style={styles.statValue}>
+      <IconText icon={icon} font="monoMedium" size={32} color={color} style={styles.statValue}>
         {value}
-      </Text>
+      </IconText>
       <Text size={13} color="textSecondary">
         {label}
       </Text>

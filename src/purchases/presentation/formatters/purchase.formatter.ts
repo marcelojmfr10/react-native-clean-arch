@@ -11,11 +11,16 @@ import type {
 
 export const statusAppearance: Record<
   WarrantyStatus,
-  { label: string; color: ThemeColor; background: ThemeColor }
+  { label: string; icon: IconName; color: ThemeColor; background: ThemeColor }
 > = {
-  active: { label: 'Vigente', color: 'accent', background: 'accentSoft' },
-  expiring: { label: 'Por vencer', color: 'warning', background: 'warningSoft' },
-  expired: { label: 'Vencida', color: 'danger', background: 'dangerSoft' },
+  active: { label: 'Vigente', icon: 'active', color: 'accent', background: 'accentSoft' },
+  expiring: {
+    label: 'Por vencer',
+    icon: 'expiring',
+    color: 'warning',
+    background: 'warningSoft',
+  },
+  expired: { label: 'Vencida', icon: 'expired', color: 'danger', background: 'dangerSoft' },
 };
 
 export const warrantyColors: Record<WarrantyType, ThemeColor> = {
