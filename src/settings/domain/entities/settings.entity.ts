@@ -64,4 +64,16 @@ export class Settings {
       expiringThresholdDays,
     });
   }
+
+  // La que se usa mientras el usuario no haya guardado la suya.
+  static createDefault(): Settings {
+    return Settings.create({
+      currency: 'MXN',
+      locale: 'es-MX',
+      reminderOffsetsDays: [30, 7, 1],
+      notificationsEnabled: true,
+      theme: 'system',
+      expiringThresholdDays: 30,
+    });
+  }
 }

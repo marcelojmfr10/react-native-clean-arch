@@ -1,3 +1,3 @@
 # Dominio
 
-Esta carpeta reúne los errores y los value objects que comparten las entidades de varios módulos. No depende de React, Expo ni de ninguna otra herramienta.
+Esta carpeta reúne los errores, los value objects y los contratos de servicios que comparten varios módulos. No depende de React, Expo ni de ninguna otra herramienta.

@@ -25,6 +25,10 @@ describe('Settings Entity', () => {
     expect({ ...settings }).toEqual(validData);
   });
 
+  test('ofrece una configuración por defecto', () => {
+    expect({ ...Settings.createDefault() }).toEqual(validData);
+  });
+
   test('conserva las notificaciones desactivadas', () => {
     expect(
       Settings.create({ ...validData, notificationsEnabled: false }).notificationsEnabled,

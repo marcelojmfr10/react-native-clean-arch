@@ -13,6 +13,7 @@ import { Product, type CreateProductData } from '@/products/domain/entities/prod
 import { SqliteProductRepository } from '@/products/infrastructure/repositories/sqlite.product-repository';
 import { Reminder, type CreateReminderData } from '@/reminders/domain/entities/reminder.entity';
 import { SqliteReminderRepository } from '@/reminders/infrastructure/repositories/sqlite.reminder-repository';
+import { SqliteSettingsRepository } from '@/settings/infrastructure/repositories/sqlite.settings-repository';
 import { Store, type CreateStoreData } from '@/stores/domain/entities/store.entity';
 import { SqliteStoreRepository } from '@/stores/infrastructure/repositories/sqlite.store-repository';
 import { Warranty, type CreateWarrantyData } from '@/warranties/domain/entities/warranty.entity';
@@ -106,6 +107,7 @@ export const createRepositories = (database: SQLiteDatabase) => ({
   claims: new SqliteClaimRepository(database),
   products: new SqliteProductRepository(database),
   reminders: new SqliteReminderRepository(database),
+  settings: new SqliteSettingsRepository(database),
   stores: new SqliteStoreRepository(database),
   warranties: new SqliteWarrantyRepository(database),
 });
