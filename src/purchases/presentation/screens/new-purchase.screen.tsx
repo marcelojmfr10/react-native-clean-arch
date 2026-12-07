@@ -5,14 +5,17 @@ import { ReceiptSourceButtons } from '@/purchases/presentation/components/receip
 import { pickPhoto } from '@/purchases/presentation/hooks/use-receipt.hook';
 import { useStartDraft } from '@/purchases/presentation/hooks/use-start-draft.hook';
 import { TextButton } from '@/shared/presentation/components/button.component';
+import { Icon } from '@/shared/presentation/components/icon.component';
 import { ScrollScreen } from '@/shared/presentation/components/screen.component';
 import { Text } from '@/shared/presentation/components/text.component';
 import { createThemedStyles } from '@/shared/presentation/hooks/use-themed-styles.hook';
+import { useTheme } from '@/shared/presentation/providers/theme.provider';
 import { closeAll } from '@/shared/presentation/utils/navigation';
 
 // Primer paso para registrar una compra: de dónde sale la foto del recibo.
 export function NewPurchaseScreen() {
   const styles = useStyles();
+  const { colors } = useTheme();
   const startDraft = useStartDraft();
 
   const openForm = (photoUri?: string) => {
@@ -37,7 +40,7 @@ export function NewPurchaseScreen() {
           hitSlop={6}
           onPress={closeAll}
           style={({ pressed }) => [styles.close, pressed && styles.pressed]}>
-          <Text size={16}>✕</Text>
+          <Icon name="close" color={colors.text} />
         </Pressable>
       </View>
       <Text color="textSecondary">
@@ -49,6 +52,7 @@ export function NewPurchaseScreen() {
       />
       <TextButton
         label="Ingresar a mano, sin recibo"
+        icon="edit"
         size={15}
         onPress={() => openForm()}
         style={styles.manual}

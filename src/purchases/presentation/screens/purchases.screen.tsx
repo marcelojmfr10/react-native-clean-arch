@@ -101,7 +101,9 @@ export function PurchasesScreen() {
         <Text size={13} color="textMuted">
           {formatPurchaseCount(results.length)}
         </Text>
-        {hasFilters && <TextButton label="Limpiar filtros" size={13} onPress={clear} />}
+        {hasFilters && (
+          <TextButton label="Limpiar filtros" icon="clearFilters" size={13} onPress={clear} />
+        )}
       </View>
     </View>
   );
@@ -159,5 +161,11 @@ const useStyles = createThemedStyles((colors) => ({
   },
   chips: { gap: 8 },
   storeLabel: { marginTop: 4 },
-  results: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  // La altura del icono se reserva para que la lista no se mueva al filtrar.
+  results: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    minHeight: 20,
+  },
 }));

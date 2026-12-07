@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { photoQuality, useAttachReceipt } from '@/purchases/presentation/hooks/use-receipt.hook';
 import { useStartDraft } from '@/purchases/presentation/hooks/use-start-draft.hook';
+import { Icon } from '@/shared/presentation/components/icon.component';
 import { Screen } from '@/shared/presentation/components/screen.component';
 import { Text } from '@/shared/presentation/components/text.component';
 import { useToast } from '@/shared/presentation/state/toast.state';
@@ -64,6 +65,7 @@ export function ReceiptCameraScreen() {
           accessibilityRole="button"
           onPress={goBack}
           style={({ pressed }) => [styles.pill, pressed && styles.dimmed]}>
+          <Icon name="close" color={white} />
           <Text size={14} style={styles.white}>
             Cancelar
           </Text>
@@ -92,6 +94,7 @@ export function ReceiptCameraScreen() {
               accessibilityRole="button"
               onPress={allowCamera}
               style={({ pressed }) => [styles.pill, pressed && styles.dimmed]}>
+              <Icon name="camera" color={white} />
               <Text size={14} style={styles.white}>
                 Permitir cámara
               </Text>
@@ -114,6 +117,8 @@ export function ReceiptCameraScreen() {
 }
 
 // La cámara es oscura en los dos temas.
+const white = '#FFFFFF';
+
 const styles = StyleSheet.create({
   screen: { backgroundColor: '#111111' },
   header: {
@@ -124,13 +129,15 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   pill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
     height: 36,
-    justifyContent: 'center',
     paddingHorizontal: 14,
     borderRadius: 999,
     backgroundColor: 'rgba(255, 255, 255, 0.14)',
   },
-  white: { color: '#FFFFFF' },
+  white: { color: white },
   centered: { textAlign: 'center' },
   hint: { color: '#BBBBBB' },
   dimmed: { opacity: 0.6 },
