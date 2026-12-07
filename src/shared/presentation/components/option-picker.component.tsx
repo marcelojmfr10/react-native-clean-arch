@@ -1,12 +1,16 @@
 import { Pressable, ScrollView, View } from 'react-native';
 
+import { IconText } from '@/shared/presentation/components/icon-text.component';
 import { Text } from '@/shared/presentation/components/text.component';
+import type { IconName } from '@/shared/presentation/constants/icon.constants';
 import { ScreenPadding } from '@/shared/presentation/constants/theme.constants';
 import { createThemedStyles } from '@/shared/presentation/hooks/use-themed-styles.hook';
 
 export interface Option<T> {
   value: T;
   label: string;
+  // Lo muestran SegmentedControl y ChipPicker.
+  icon?: IconName;
 }
 
 interface OptionPickerProps<T> {
@@ -42,13 +46,16 @@ export function SegmentedControl<T>({
               isOnCard && styles.segmentOnCard,
               isSelected && styles.selectedSegment,
             ]}>
-            <Text
+            <IconText
+              icon={option.icon}
+              iconSize={16}
+              gap={6}
               numberOfLines={1}
               font={isOnCard ? 'sans' : 'sansMedium'}
               size={fontSize}
               color={isSelected ? 'text' : 'textSecondary'}>
               {option.label}
-            </Text>
+            </IconText>
           </Pressable>
         );
       })}
@@ -74,9 +81,14 @@ export function ChipPicker<T>({
         aria-checked={isSelected}
         onPress={() => onChange(option.value)}
         style={[styles.chip, !scroll && styles.tallChip, isSelected && styles.selectedOption]}>
-        <Text size={13} color={isSelected ? 'onInk' : 'textSecondary'}>
+        <IconText
+          icon={option.icon}
+          iconSize={16}
+          gap={6}
+          size={13}
+          color={isSelected ? 'onInk' : 'textSecondary'}>
           {option.label}
-        </Text>
+        </IconText>
       </Pressable>
     );
   });

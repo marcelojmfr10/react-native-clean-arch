@@ -2,6 +2,7 @@ import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Pressable, View } from 'react-native';
 
+import { getCategoryIcon } from '@/purchases/presentation/formatters/purchase.formatter';
 import { useCategories } from '@/purchases/presentation/hooks/use-categories.hook';
 import { useRegisterPurchase } from '@/purchases/presentation/hooks/use-purchase-mutations.hook';
 import {
@@ -136,7 +137,11 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
             Categoría
           </Text>
           <ChipPicker<string | undefined>
-            options={categories.map(({ id, name }) => ({ value: id, label: name }))}
+            options={categories.map((category) => ({
+              value: category.id,
+              label: category.name,
+              icon: getCategoryIcon(category),
+            }))}
             value={draft.categoryId}
             onChange={(categoryId) => change({ categoryId })}
           />

@@ -8,6 +8,7 @@ import { EmptyMessage } from '@/purchases/presentation/components/empty-message.
 import { PurchaseRow } from '@/purchases/presentation/components/purchase-row.component';
 import {
   formatPurchaseCount,
+  getCategoryIcon,
   statusAppearance,
 } from '@/purchases/presentation/formatters/purchase.formatter';
 import { useCategories } from '@/purchases/presentation/hooks/use-categories.hook';
@@ -85,7 +86,13 @@ export function PurchasesScreen() {
         <Overline>Categoría</Overline>
         <ChipPicker
           scroll
-          options={[anyOption, ...categories.map(toOption)]}
+          options={[
+            anyOption,
+            ...categories.map((category) => ({
+              ...toOption(category),
+              icon: getCategoryIcon(category),
+            })),
+          ]}
           value={filters.categoryId}
           onChange={(categoryId) => update({ categoryId })}
         />

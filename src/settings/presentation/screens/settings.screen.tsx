@@ -31,8 +31,8 @@ const currencyOptions = (['CLP', 'USD', 'EUR', 'MXN'] as const).map(
   (value): Option<CurrencyCode> => ({ value, label: value }),
 );
 const themeOptions: Option<ColorScheme>[] = [
-  { value: 'light', label: 'Claro' },
-  { value: 'dark', label: 'Oscuro' },
+  { value: 'light', label: 'Claro', icon: 'light' },
+  { value: 'dark', label: 'Oscuro', icon: 'dark' },
 ];
 const monthOptions = [6, 12, 24, 36].map((value) => ({ value, label: `${value} meses` }));
 const sampleAmountCents = 129999000;
