@@ -83,7 +83,7 @@ export function SummaryScreen() {
         </Card>
       )}
       {!isPending && upcoming.length === 0 && (
-        <EmptyMessage>
+        <EmptyMessage icon="empty">
           {summary.total === 0
             ? 'Aún no tienes compras. Toca + para registrar la primera.'
             : 'No tienes garantías vigentes.'}

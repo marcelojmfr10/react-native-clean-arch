@@ -70,7 +70,7 @@ export function PurchaseDetailScreen() {
           />
         )}
       </View>
-      {isMissing && <EmptyMessage>Esta compra ya no existe.</EmptyMessage>}
+      {isMissing && <EmptyMessage icon="notFound">Esta compra ya no existe.</EmptyMessage>}
       {purchase && (
         <>
           <View style={styles.header}>

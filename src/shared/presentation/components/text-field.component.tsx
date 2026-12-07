@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from 'react';
 import { TextInput, View, type TextInputProps } from 'react-native';
 
+import { Icon } from '@/shared/presentation/components/icon.component';
 import { Text } from '@/shared/presentation/components/text.component';
 import { Fonts } from '@/shared/presentation/constants/theme.constants';
 import { createThemedStyles } from '@/shared/presentation/hooks/use-themed-styles.hook';
@@ -20,10 +21,15 @@ export function Field({ label, error, children }: PropsWithChildren<{ label: str
 
 // Sin error ocupa el lugar vacío del prototipo, para que los campos conserven su separación.
 export function FieldError({ message }: { message?: string }) {
+  const { colors } = useTheme();
+
   return (
-    <Text accessibilityLiveRegion="polite" size={12.5} color="danger" style={!message && { height: 0 }}>
-      {message}
-    </Text>
+    <View style={[{ flexDirection: 'row', gap: 6 }, !message && { height: 0 }]}>
+      {message !== undefined && <Icon name="error" size={16} color={colors.danger} />}
+      <Text accessibilityLiveRegion="polite" size={12.5} color="danger" style={{ flexShrink: 1 }}>
+        {message}
+      </Text>
+    </View>
   );
 }
 

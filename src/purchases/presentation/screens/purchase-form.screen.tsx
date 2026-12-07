@@ -15,6 +15,7 @@ import { addMonths } from '@/shared/domain/value-objects/iso-date.value-object';
 import { PrimaryButton, TextButton } from '@/shared/presentation/components/button.component';
 import { DateField } from '@/shared/presentation/components/date-field.component';
 import { Icon } from '@/shared/presentation/components/icon.component';
+import { IconText } from '@/shared/presentation/components/icon-text.component';
 import { ChipPicker, MonthsPicker } from '@/shared/presentation/components/option-picker.component';
 import { ScrollScreen } from '@/shared/presentation/components/screen.component';
 import { FieldError, TextField } from '@/shared/presentation/components/text-field.component';
@@ -96,9 +97,9 @@ function PurchaseForm({ draft }: { draft: PurchaseDraft }) {
         </View>
         {draft.photoUri && (
           <View style={styles.banner}>
-            <Text size={13} color="accent">
+            <IconText icon="info" size={13} color="accent">
               Guardaremos la foto del recibo con esta compra. Completa los datos.
-            </Text>
+            </IconText>
           </View>
         )}
         <TextField

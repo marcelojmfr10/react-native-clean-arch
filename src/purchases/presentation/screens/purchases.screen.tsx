@@ -119,7 +119,7 @@ export function PurchasesScreen() {
         ListHeaderComponent={header}
         ListEmptyComponent={
           isPending ? undefined : (
-            <EmptyMessage>
+            <EmptyMessage icon={purchases.length === 0 ? 'empty' : 'notFound'}>
               {purchases.length === 0
                 ? 'Aún no tienes compras. Toca + para registrar la primera.'
                 : 'Ninguna compra coincide con estos filtros.'}
