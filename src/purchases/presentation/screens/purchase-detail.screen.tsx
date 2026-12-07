@@ -61,6 +61,7 @@ export function PurchaseDetailScreen() {
         {purchase && (
           <TextButton
             label="Eliminar"
+            icon="delete"
             font="sans"
             color="danger"
             disabled={deletePurchase.isPending}
@@ -91,7 +92,11 @@ export function PurchaseDetailScreen() {
           />
           <ReceiptSection productId={purchase.product.id} />
           <RemindersSection purchase={purchase} today={today} />
-          <PrimaryButton label="Exportar PDF para reclamo" onPress={() => setSheet('claim')} />
+          <PrimaryButton
+            label="Exportar PDF para reclamo"
+            icon="document"
+            onPress={() => setSheet('claim')}
+          />
           {sheet === 'extend' && <ExtendSheet purchase={purchase} onClose={closeSheet} />}
           {sheet === 'claim' && (
             <ClaimSheet

@@ -59,6 +59,7 @@ export function ReceiptSection({ productId }: { productId: string }) {
       {receipt === null && (
         <DashedButton
           label="Sin recibo · Adjuntar foto"
+          icon="camera"
           font="sans"
           color="textSecondary"
           onPress={() => setIsChoosing(true)}

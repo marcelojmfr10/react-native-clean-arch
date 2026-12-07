@@ -76,6 +76,7 @@ export function ExtendSheet({ purchase, onClose }: { purchase: Purchase; onClose
       )}
       <PrimaryButton
         label="Agregar extensión"
+        icon="add"
         disabled={isPending}
         onPress={submit}
         style={{ height: 52 }}

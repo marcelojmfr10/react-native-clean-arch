@@ -81,6 +81,7 @@ export function ClaimSheet({ purchase, today, thresholdDays, onClose }: ClaimShe
       )}
       <PrimaryButton
         label="Compartir PDF"
+        icon="share"
         disabled={isPending}
         onPress={share}
         style={{ height: 52 }}
