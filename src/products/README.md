@@ -1,3 +1,3 @@
 # Products
 
-Módulo del contexto de productos comprados. Por ahora solo contiene la capa domain.
+Módulo del contexto de productos comprados. Por ahora contiene las capas domain e infrastructure.
