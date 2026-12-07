@@ -32,3 +32,12 @@ Será una aplicación enteramente local con SQLite por ahora.
 5- Implementación de Contratos de dominio
 6- Casos de uso
 7- UI de Productos y Garantías
+
+## Tests
+
+Las pruebas unitarias usan Vitest y viven en `tests/`, con la misma estructura de carpetas que `src/`.
+
+```bash
+npm test            # ejecuta todas las pruebas una vez
+npm run test:watch  # las vuelve a ejecutar al guardar cambios
+```
