@@ -3,10 +3,14 @@ import type { ProductRepository } from '@/products/domain/repositories/product.r
 import { NotFoundError } from '@/shared/domain/errors/domain.errors';
 import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-object';
 
+export interface FindProductByIdUseCaseDependencies {
+  repository: ProductRepository;
+}
+
 export class FindProductByIdUseCase {
   private readonly repository: ProductRepository;
 
-  constructor(repository: ProductRepository) {
+  constructor({ repository }: FindProductByIdUseCaseDependencies) {
     this.repository = repository;
   }
 

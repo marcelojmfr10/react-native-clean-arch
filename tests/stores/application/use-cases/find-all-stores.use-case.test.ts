@@ -16,7 +16,7 @@ describe('FindAllStoresUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindAllStoresUseCase(repositories.stores);
+    useCase = new FindAllStoresUseCase({ repository: repositories.stores });
   });
 
   test('devuelve una lista vacía cuando no hay registros', async () => {

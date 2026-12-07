@@ -8,16 +8,22 @@ import {
 } from '@/warranties/domain/entities/warranty.entity';
 import type { WarrantyRepository } from '@/warranties/domain/repositories/warranty.repository';
 
+export interface FindWarrantiesByStatusUseCaseDependencies {
+  repository: WarrantyRepository;
+  settingsRepository: SettingsRepository;
+  dateProvider: DateProvider;
+}
+
 export class FindWarrantiesByStatusUseCase {
   private readonly repository: WarrantyRepository;
   private readonly settingsRepository: SettingsRepository;
   private readonly dateProvider: DateProvider;
 
-  constructor(
-    repository: WarrantyRepository,
-    settingsRepository: SettingsRepository,
-    dateProvider: DateProvider,
-  ) {
+  constructor({
+    repository,
+    settingsRepository,
+    dateProvider,
+  }: FindWarrantiesByStatusUseCaseDependencies) {
     this.repository = repository;
     this.settingsRepository = settingsRepository;
     this.dateProvider = dateProvider;

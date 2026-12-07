@@ -39,16 +39,16 @@ describe('CreateAttachmentUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new CreateAttachmentUseCase(
-      repositories.attachments,
-      {
+    useCase = new CreateAttachmentUseCase({
+      repository: repositories.attachments,
+      ownerRepositories: {
         product: repositories.products,
         warranty: repositories.warranties,
         claim: repositories.claims,
       },
-      createIdGeneratorStub(),
-      createDateProviderStub('2026-02-01'),
-    );
+      idGenerator: createIdGeneratorStub(),
+      dateProvider: createDateProviderStub('2026-02-01'),
+    });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty());

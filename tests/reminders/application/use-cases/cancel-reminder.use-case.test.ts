@@ -24,7 +24,10 @@ describe('CancelReminderUseCase', () => {
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
     notificationScheduler = createNotificationSchedulerSpy();
-    useCase = new CancelReminderUseCase(repositories.reminders, notificationScheduler);
+    useCase = new CancelReminderUseCase({
+      repository: repositories.reminders,
+      notificationScheduler,
+    });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty());

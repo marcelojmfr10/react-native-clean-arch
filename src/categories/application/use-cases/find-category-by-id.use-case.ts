@@ -3,10 +3,14 @@ import type { CategoryRepository } from '@/categories/domain/repositories/catego
 import { NotFoundError } from '@/shared/domain/errors/domain.errors';
 import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-object';
 
+export interface FindCategoryByIdUseCaseDependencies {
+  repository: CategoryRepository;
+}
+
 export class FindCategoryByIdUseCase {
   private readonly repository: CategoryRepository;
 
-  constructor(repository: CategoryRepository) {
+  constructor({ repository }: FindCategoryByIdUseCaseDependencies) {
     this.repository = repository;
   }
 

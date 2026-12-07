@@ -14,6 +14,16 @@ import type { IsoDate } from '@/shared/domain/value-objects/iso-date.value-objec
 import type { Warranty } from '@/warranties/domain/entities/warranty.entity';
 import type { WarrantyRepository } from '@/warranties/domain/repositories/warranty.repository';
 
+export interface SyncRemindersUseCaseDependencies {
+  repository: ReminderRepository;
+  warrantyRepository: WarrantyRepository;
+  productRepository: ProductRepository;
+  settingsRepository: SettingsRepository;
+  notificationScheduler: NotificationScheduler;
+  idGenerator: IdGenerator;
+  dateProvider: DateProvider;
+}
+
 // Deja los recordatorios como piden las garantías y la configuración actuales.
 export class SyncRemindersUseCase {
   private readonly repository: ReminderRepository;
@@ -24,15 +34,15 @@ export class SyncRemindersUseCase {
   private readonly idGenerator: IdGenerator;
   private readonly dateProvider: DateProvider;
 
-  constructor(
-    repository: ReminderRepository,
-    warrantyRepository: WarrantyRepository,
-    productRepository: ProductRepository,
-    settingsRepository: SettingsRepository,
-    notificationScheduler: NotificationScheduler,
-    idGenerator: IdGenerator,
-    dateProvider: DateProvider,
-  ) {
+  constructor({
+    repository,
+    warrantyRepository,
+    productRepository,
+    settingsRepository,
+    notificationScheduler,
+    idGenerator,
+    dateProvider,
+  }: SyncRemindersUseCaseDependencies) {
     this.repository = repository;
     this.warrantyRepository = warrantyRepository;
     this.productRepository = productRepository;

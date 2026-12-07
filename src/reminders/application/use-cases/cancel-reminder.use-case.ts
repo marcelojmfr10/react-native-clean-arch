@@ -4,11 +4,16 @@ import type { NotificationScheduler } from '@/reminders/domain/services/notifica
 import { ConflictError, NotFoundError } from '@/shared/domain/errors/domain.errors';
 import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-object';
 
+export interface CancelReminderUseCaseDependencies {
+  repository: ReminderRepository;
+  notificationScheduler: NotificationScheduler;
+}
+
 export class CancelReminderUseCase {
   private readonly repository: ReminderRepository;
   private readonly notificationScheduler: NotificationScheduler;
 
-  constructor(repository: ReminderRepository, notificationScheduler: NotificationScheduler) {
+  constructor({ repository, notificationScheduler }: CancelReminderUseCaseDependencies) {
     this.repository = repository;
     this.notificationScheduler = notificationScheduler;
   }

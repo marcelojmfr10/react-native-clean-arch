@@ -2,10 +2,14 @@ import type { Attachment, AttachmentOwner } from '@/attachments/domain/entities/
 import type { AttachmentRepository } from '@/attachments/domain/repositories/attachment.repository';
 import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-object';
 
+export interface FindAttachmentsByOwnerUseCaseDependencies {
+  repository: AttachmentRepository;
+}
+
 export class FindAttachmentsByOwnerUseCase {
   private readonly repository: AttachmentRepository;
 
-  constructor(repository: AttachmentRepository) {
+  constructor({ repository }: FindAttachmentsByOwnerUseCaseDependencies) {
     this.repository = repository;
   }
 

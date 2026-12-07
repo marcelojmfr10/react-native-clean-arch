@@ -18,7 +18,7 @@ describe('FindStoreByIdUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindStoreByIdUseCase(repositories.stores);
+    useCase = new FindStoreByIdUseCase({ repository: repositories.stores });
     await repositories.stores.save(createStore());
   });
 

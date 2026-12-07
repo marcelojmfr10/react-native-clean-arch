@@ -8,11 +8,16 @@ import { NotFoundError } from '@/shared/domain/errors/domain.errors';
 import type { DateProvider } from '@/shared/domain/services/date.provider';
 import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-object';
 
+export interface UpdateClaimUseCaseDependencies {
+  repository: ClaimRepository;
+  dateProvider: DateProvider;
+}
+
 export class UpdateClaimUseCase {
   private readonly repository: ClaimRepository;
   private readonly dateProvider: DateProvider;
 
-  constructor(repository: ClaimRepository, dateProvider: DateProvider) {
+  constructor({ repository, dateProvider }: UpdateClaimUseCaseDependencies) {
     this.repository = repository;
     this.dateProvider = dateProvider;
   }

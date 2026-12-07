@@ -3,10 +3,14 @@ import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-obje
 import type { Store } from '@/stores/domain/entities/store.entity';
 import type { StoreRepository } from '@/stores/domain/repositories/store.repository';
 
+export interface FindStoreByIdUseCaseDependencies {
+  repository: StoreRepository;
+}
+
 export class FindStoreByIdUseCase {
   private readonly repository: StoreRepository;
 
-  constructor(repository: StoreRepository) {
+  constructor({ repository }: FindStoreByIdUseCaseDependencies) {
     this.repository = repository;
   }
 

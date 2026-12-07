@@ -26,11 +26,11 @@ describe('CreateStoreUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new CreateStoreUseCase(
-      repositories.stores,
-      createIdGeneratorStub(),
-      createDateProviderStub('2026-02-01'),
-    );
+    useCase = new CreateStoreUseCase({
+      repository: repositories.stores,
+      idGenerator: createIdGeneratorStub(),
+      dateProvider: createDateProviderStub('2026-02-01'),
+    });
   });
 
   test('crea la tienda con el id generado y la fecha de hoy', async () => {

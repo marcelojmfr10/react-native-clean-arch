@@ -28,12 +28,12 @@ describe('OpenClaimUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new OpenClaimUseCase(
-      repositories.claims,
-      repositories.warranties,
-      createIdGeneratorStub(),
-      createDateProviderStub('2026-02-01'),
-    );
+    useCase = new OpenClaimUseCase({
+      repository: repositories.claims,
+      warrantyRepository: repositories.warranties,
+      idGenerator: createIdGeneratorStub(),
+      dateProvider: createDateProviderStub('2026-02-01'),
+    });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty());

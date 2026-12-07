@@ -6,6 +6,14 @@ import type { DateProvider } from '@/shared/domain/services/date.provider';
 import type { IdGenerator } from '@/shared/domain/services/id.generator';
 import type { StoreRepository } from '@/stores/domain/repositories/store.repository';
 
+export interface CreateProductUseCaseDependencies {
+  repository: ProductRepository;
+  categoryRepository: CategoryRepository;
+  storeRepository: StoreRepository;
+  idGenerator: IdGenerator;
+  dateProvider: DateProvider;
+}
+
 export class CreateProductUseCase {
   private readonly repository: ProductRepository;
   private readonly categoryRepository: CategoryRepository;
@@ -13,13 +21,13 @@ export class CreateProductUseCase {
   private readonly idGenerator: IdGenerator;
   private readonly dateProvider: DateProvider;
 
-  constructor(
-    repository: ProductRepository,
-    categoryRepository: CategoryRepository,
-    storeRepository: StoreRepository,
-    idGenerator: IdGenerator,
-    dateProvider: DateProvider,
-  ) {
+  constructor({
+    repository,
+    categoryRepository,
+    storeRepository,
+    idGenerator,
+    dateProvider,
+  }: CreateProductUseCaseDependencies) {
     this.repository = repository;
     this.categoryRepository = categoryRepository;
     this.storeRepository = storeRepository;

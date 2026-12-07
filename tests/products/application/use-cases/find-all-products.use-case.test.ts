@@ -17,7 +17,7 @@ describe('FindAllProductsUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindAllProductsUseCase(repositories.products);
+    useCase = new FindAllProductsUseCase({ repository: repositories.products });
     await repositories.categories.save(createCategory());
   });
 

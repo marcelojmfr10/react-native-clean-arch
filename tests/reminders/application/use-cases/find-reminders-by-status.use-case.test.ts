@@ -19,7 +19,7 @@ describe('FindRemindersByStatusUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindRemindersByStatusUseCase(repositories.reminders);
+    useCase = new FindRemindersByStatusUseCase({ repository: repositories.reminders });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty());

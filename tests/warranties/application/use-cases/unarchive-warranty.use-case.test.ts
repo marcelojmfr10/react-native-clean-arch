@@ -21,10 +21,10 @@ describe('UnarchiveWarrantyUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new UnarchiveWarrantyUseCase(
-      repositories.warranties,
-      createDateProviderStub('2026-02-01'),
-    );
+    useCase = new UnarchiveWarrantyUseCase({
+      repository: repositories.warranties,
+      dateProvider: createDateProviderStub('2026-02-01'),
+    });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty({ isArchived: true }));

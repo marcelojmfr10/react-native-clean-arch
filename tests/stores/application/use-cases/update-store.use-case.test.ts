@@ -24,7 +24,7 @@ describe('UpdateStoreUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new UpdateStoreUseCase(repositories.stores);
+    useCase = new UpdateStoreUseCase({ repository: repositories.stores });
     await repositories.stores.save(createStore({ phone: '555-0100' }));
   });
 

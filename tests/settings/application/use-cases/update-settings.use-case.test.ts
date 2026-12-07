@@ -18,7 +18,7 @@ describe('UpdateSettingsUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new UpdateSettingsUseCase(repositories.settings);
+    useCase = new UpdateSettingsUseCase({ repository: repositories.settings });
   });
 
   test('guarda la configuración que devuelve', async () => {

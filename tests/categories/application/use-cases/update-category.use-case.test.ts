@@ -26,7 +26,7 @@ describe('UpdateCategoryUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new UpdateCategoryUseCase(repositories.categories);
+    useCase = new UpdateCategoryUseCase({ repository: repositories.categories });
     await repositories.categories.save(createCategory({ isSystem: true }));
   });
 

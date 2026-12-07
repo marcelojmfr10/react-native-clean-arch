@@ -24,12 +24,12 @@ describe('DeleteProductUseCase', () => {
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
     notificationScheduler = createNotificationSchedulerSpy();
-    useCase = new DeleteProductUseCase(
-      repositories.products,
-      repositories.warranties,
-      repositories.reminders,
+    useCase = new DeleteProductUseCase({
+      repository: repositories.products,
+      warrantyRepository: repositories.warranties,
+      reminderRepository: repositories.reminders,
       notificationScheduler,
-    );
+    });
     await saveProductAggregate(repositories);
   });
 

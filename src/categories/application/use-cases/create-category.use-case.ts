@@ -3,16 +3,18 @@ import type { CategoryRepository } from '@/categories/domain/repositories/catego
 import type { DateProvider } from '@/shared/domain/services/date.provider';
 import type { IdGenerator } from '@/shared/domain/services/id.generator';
 
+export interface CreateCategoryUseCaseDependencies {
+  repository: CategoryRepository;
+  idGenerator: IdGenerator;
+  dateProvider: DateProvider;
+}
+
 export class CreateCategoryUseCase {
   private readonly repository: CategoryRepository;
   private readonly idGenerator: IdGenerator;
   private readonly dateProvider: DateProvider;
 
-  constructor(
-    repository: CategoryRepository,
-    idGenerator: IdGenerator,
-    dateProvider: DateProvider,
-  ) {
+  constructor({ repository, idGenerator, dateProvider }: CreateCategoryUseCaseDependencies) {
     this.repository = repository;
     this.idGenerator = idGenerator;
     this.dateProvider = dateProvider;

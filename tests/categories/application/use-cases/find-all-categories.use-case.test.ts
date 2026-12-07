@@ -16,7 +16,7 @@ describe('FindAllCategoriesUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindAllCategoriesUseCase(repositories.categories);
+    useCase = new FindAllCategoriesUseCase({ repository: repositories.categories });
   });
 
   test('devuelve una lista vacía cuando no hay registros', async () => {

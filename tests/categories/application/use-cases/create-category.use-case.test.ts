@@ -28,11 +28,11 @@ describe('CreateCategoryUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new CreateCategoryUseCase(
-      repositories.categories,
-      createIdGeneratorStub(),
-      createDateProviderStub('2026-02-01'),
-    );
+    useCase = new CreateCategoryUseCase({
+      repository: repositories.categories,
+      idGenerator: createIdGeneratorStub(),
+      dateProvider: createDateProviderStub('2026-02-01'),
+    });
   });
 
   test('crea la categoría con el id generado y la fecha de hoy', async () => {

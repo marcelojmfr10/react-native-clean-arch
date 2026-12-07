@@ -20,7 +20,7 @@ describe('FindAttachmentsByOwnerUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindAttachmentsByOwnerUseCase(repositories.attachments);
+    useCase = new FindAttachmentsByOwnerUseCase({ repository: repositories.attachments });
     await saveProductAggregate(repositories);
   });
 

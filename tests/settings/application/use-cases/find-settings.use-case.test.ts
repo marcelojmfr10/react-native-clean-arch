@@ -15,7 +15,7 @@ describe('FindSettingsUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindSettingsUseCase(repositories.settings);
+    useCase = new FindSettingsUseCase({ repository: repositories.settings });
   });
 
   test('devuelve la configuración por defecto cuando no hay ninguna guardada', async () => {

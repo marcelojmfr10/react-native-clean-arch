@@ -30,15 +30,15 @@ describe('SyncRemindersUseCase', () => {
     repositories = createRepositories(await createTestDatabase());
     notificationScheduler = createNotificationSchedulerSpy();
     dateProvider = createDateProviderStub('2026-02-01');
-    useCase = new SyncRemindersUseCase(
-      repositories.reminders,
-      repositories.warranties,
-      repositories.products,
-      repositories.settings,
+    useCase = new SyncRemindersUseCase({
+      repository: repositories.reminders,
+      warrantyRepository: repositories.warranties,
+      productRepository: repositories.products,
+      settingsRepository: repositories.settings,
       notificationScheduler,
-      createIdGeneratorStub(),
+      idGenerator: createIdGeneratorStub(),
       dateProvider,
-    );
+    });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty());

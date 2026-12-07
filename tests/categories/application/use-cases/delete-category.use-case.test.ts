@@ -19,7 +19,10 @@ describe('DeleteCategoryUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new DeleteCategoryUseCase(repositories.categories, repositories.products);
+    useCase = new DeleteCategoryUseCase({
+      repository: repositories.categories,
+      productRepository: repositories.products,
+    });
     await repositories.categories.save(createCategory());
   });
 

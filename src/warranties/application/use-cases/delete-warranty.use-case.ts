@@ -4,16 +4,22 @@ import { NotFoundError } from '@/shared/domain/errors/domain.errors';
 import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-object';
 import type { WarrantyRepository } from '@/warranties/domain/repositories/warranty.repository';
 
+export interface DeleteWarrantyUseCaseDependencies {
+  repository: WarrantyRepository;
+  reminderRepository: ReminderRepository;
+  notificationScheduler: NotificationScheduler;
+}
+
 export class DeleteWarrantyUseCase {
   private readonly repository: WarrantyRepository;
   private readonly reminderRepository: ReminderRepository;
   private readonly notificationScheduler: NotificationScheduler;
 
-  constructor(
-    repository: WarrantyRepository,
-    reminderRepository: ReminderRepository,
-    notificationScheduler: NotificationScheduler,
-  ) {
+  constructor({
+    repository,
+    reminderRepository,
+    notificationScheduler,
+  }: DeleteWarrantyUseCaseDependencies) {
     this.repository = repository;
     this.reminderRepository = reminderRepository;
     this.notificationScheduler = notificationScheduler;

@@ -18,7 +18,7 @@ describe('FindCategoryByIdUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindCategoryByIdUseCase(repositories.categories);
+    useCase = new FindCategoryByIdUseCase({ repository: repositories.categories });
     await repositories.categories.save(createCategory());
   });
 

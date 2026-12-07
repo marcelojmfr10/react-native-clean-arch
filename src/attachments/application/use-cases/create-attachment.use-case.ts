@@ -17,18 +17,25 @@ export interface AttachmentOwnerRepositories {
   claim: ClaimRepository;
 }
 
+export interface CreateAttachmentUseCaseDependencies {
+  repository: AttachmentRepository;
+  ownerRepositories: AttachmentOwnerRepositories;
+  idGenerator: IdGenerator;
+  dateProvider: DateProvider;
+}
+
 export class CreateAttachmentUseCase {
   private readonly repository: AttachmentRepository;
   private readonly ownerRepositories: AttachmentOwnerRepositories;
   private readonly idGenerator: IdGenerator;
   private readonly dateProvider: DateProvider;
 
-  constructor(
-    repository: AttachmentRepository,
-    ownerRepositories: AttachmentOwnerRepositories,
-    idGenerator: IdGenerator,
-    dateProvider: DateProvider,
-  ) {
+  constructor({
+    repository,
+    ownerRepositories,
+    idGenerator,
+    dateProvider,
+  }: CreateAttachmentUseCaseDependencies) {
     this.repository = repository;
     this.ownerRepositories = ownerRepositories;
     this.idGenerator = idGenerator;

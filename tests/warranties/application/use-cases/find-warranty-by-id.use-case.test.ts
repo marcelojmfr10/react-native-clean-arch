@@ -20,7 +20,7 @@ describe('FindWarrantyByIdUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindWarrantyByIdUseCase(repositories.warranties);
+    useCase = new FindWarrantyByIdUseCase({ repository: repositories.warranties });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty());

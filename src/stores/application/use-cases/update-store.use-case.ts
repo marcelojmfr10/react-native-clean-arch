@@ -3,10 +3,14 @@ import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-obje
 import { Store, type CreateStoreData } from '@/stores/domain/entities/store.entity';
 import type { StoreRepository } from '@/stores/domain/repositories/store.repository';
 
+export interface UpdateStoreUseCaseDependencies {
+  repository: StoreRepository;
+}
+
 export class UpdateStoreUseCase {
   private readonly repository: StoreRepository;
 
-  constructor(repository: StoreRepository) {
+  constructor({ repository }: UpdateStoreUseCaseDependencies) {
     this.repository = repository;
   }
 

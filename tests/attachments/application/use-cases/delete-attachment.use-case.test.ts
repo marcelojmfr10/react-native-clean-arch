@@ -18,7 +18,7 @@ describe('DeleteAttachmentUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new DeleteAttachmentUseCase(repositories.attachments);
+    useCase = new DeleteAttachmentUseCase({ repository: repositories.attachments });
     await saveProductAggregate(repositories);
   });
 

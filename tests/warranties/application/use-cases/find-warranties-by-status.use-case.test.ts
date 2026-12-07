@@ -25,11 +25,11 @@ describe('FindWarrantiesByStatusUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindWarrantiesByStatusUseCase(
-      repositories.warranties,
-      repositories.settings,
-      createDateProviderStub('2026-06-15'),
-    );
+    useCase = new FindWarrantiesByStatusUseCase({
+      repository: repositories.warranties,
+      settingsRepository: repositories.settings,
+      dateProvider: createDateProviderStub('2026-06-15'),
+    });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(expired);

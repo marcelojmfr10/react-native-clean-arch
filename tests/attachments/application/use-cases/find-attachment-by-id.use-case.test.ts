@@ -20,7 +20,7 @@ describe('FindAttachmentByIdUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindAttachmentByIdUseCase(repositories.attachments);
+    useCase = new FindAttachmentByIdUseCase({ repository: repositories.attachments });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.attachments.save(createAttachment());

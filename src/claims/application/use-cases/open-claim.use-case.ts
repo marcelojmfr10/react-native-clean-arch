@@ -6,18 +6,25 @@ import type { IdGenerator } from '@/shared/domain/services/id.generator';
 import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-object';
 import type { WarrantyRepository } from '@/warranties/domain/repositories/warranty.repository';
 
+export interface OpenClaimUseCaseDependencies {
+  repository: ClaimRepository;
+  warrantyRepository: WarrantyRepository;
+  idGenerator: IdGenerator;
+  dateProvider: DateProvider;
+}
+
 export class OpenClaimUseCase {
   private readonly repository: ClaimRepository;
   private readonly warrantyRepository: WarrantyRepository;
   private readonly idGenerator: IdGenerator;
   private readonly dateProvider: DateProvider;
 
-  constructor(
-    repository: ClaimRepository,
-    warrantyRepository: WarrantyRepository,
-    idGenerator: IdGenerator,
-    dateProvider: DateProvider,
-  ) {
+  constructor({
+    repository,
+    warrantyRepository,
+    idGenerator,
+    dateProvider,
+  }: OpenClaimUseCaseDependencies) {
     this.repository = repository;
     this.warrantyRepository = warrantyRepository;
     this.idGenerator = idGenerator;

@@ -8,6 +8,14 @@ import type { StoreRepository } from '@/stores/domain/repositories/store.reposit
 import { Warranty } from '@/warranties/domain/entities/warranty.entity';
 import type { WarrantyRepository } from '@/warranties/domain/repositories/warranty.repository';
 
+export interface UpdateProductUseCaseDependencies {
+  repository: ProductRepository;
+  categoryRepository: CategoryRepository;
+  storeRepository: StoreRepository;
+  warrantyRepository: WarrantyRepository;
+  dateProvider: DateProvider;
+}
+
 export class UpdateProductUseCase {
   private readonly repository: ProductRepository;
   private readonly categoryRepository: CategoryRepository;
@@ -15,13 +23,13 @@ export class UpdateProductUseCase {
   private readonly warrantyRepository: WarrantyRepository;
   private readonly dateProvider: DateProvider;
 
-  constructor(
-    repository: ProductRepository,
-    categoryRepository: CategoryRepository,
-    storeRepository: StoreRepository,
-    warrantyRepository: WarrantyRepository,
-    dateProvider: DateProvider,
-  ) {
+  constructor({
+    repository,
+    categoryRepository,
+    storeRepository,
+    warrantyRepository,
+    dateProvider,
+  }: UpdateProductUseCaseDependencies) {
     this.repository = repository;
     this.categoryRepository = categoryRepository;
     this.storeRepository = storeRepository;

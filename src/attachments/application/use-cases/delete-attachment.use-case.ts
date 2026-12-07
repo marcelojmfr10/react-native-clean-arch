@@ -2,10 +2,14 @@ import type { AttachmentRepository } from '@/attachments/domain/repositories/att
 import { NotFoundError } from '@/shared/domain/errors/domain.errors';
 import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-object';
 
+export interface DeleteAttachmentUseCaseDependencies {
+  repository: AttachmentRepository;
+}
+
 export class DeleteAttachmentUseCase {
   private readonly repository: AttachmentRepository;
 
-  constructor(repository: AttachmentRepository) {
+  constructor({ repository }: DeleteAttachmentUseCaseDependencies) {
     this.repository = repository;
   }
 

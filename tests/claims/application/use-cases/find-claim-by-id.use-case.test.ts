@@ -21,7 +21,7 @@ describe('FindClaimByIdUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindClaimByIdUseCase(repositories.claims);
+    useCase = new FindClaimByIdUseCase({ repository: repositories.claims });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty());

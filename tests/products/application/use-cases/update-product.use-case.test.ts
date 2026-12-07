@@ -32,13 +32,13 @@ describe('UpdateProductUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new UpdateProductUseCase(
-      repositories.products,
-      repositories.categories,
-      repositories.stores,
-      repositories.warranties,
-      createDateProviderStub('2026-02-01'),
-    );
+    useCase = new UpdateProductUseCase({
+      repository: repositories.products,
+      categoryRepository: repositories.categories,
+      storeRepository: repositories.stores,
+      warrantyRepository: repositories.warranties,
+      dateProvider: createDateProviderStub('2026-02-01'),
+    });
     await repositories.categories.save(createCategory());
     await repositories.stores.save(createStore());
     await repositories.products.save(createProduct({ brand: 'Acme' }));

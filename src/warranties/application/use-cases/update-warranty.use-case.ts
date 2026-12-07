@@ -5,16 +5,18 @@ import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-obje
 import { Warranty, type CreateWarrantyData } from '@/warranties/domain/entities/warranty.entity';
 import type { WarrantyRepository } from '@/warranties/domain/repositories/warranty.repository';
 
+export interface UpdateWarrantyUseCaseDependencies {
+  repository: WarrantyRepository;
+  productRepository: ProductRepository;
+  dateProvider: DateProvider;
+}
+
 export class UpdateWarrantyUseCase {
   private readonly repository: WarrantyRepository;
   private readonly productRepository: ProductRepository;
   private readonly dateProvider: DateProvider;
 
-  constructor(
-    repository: WarrantyRepository,
-    productRepository: ProductRepository,
-    dateProvider: DateProvider,
-  ) {
+  constructor({ repository, productRepository, dateProvider }: UpdateWarrantyUseCaseDependencies) {
     this.repository = repository;
     this.productRepository = productRepository;
     this.dateProvider = dateProvider;

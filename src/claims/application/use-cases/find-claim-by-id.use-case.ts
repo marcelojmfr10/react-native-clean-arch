@@ -3,10 +3,14 @@ import type { ClaimRepository } from '@/claims/domain/repositories/claim.reposit
 import { NotFoundError } from '@/shared/domain/errors/domain.errors';
 import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-object';
 
+export interface FindClaimByIdUseCaseDependencies {
+  repository: ClaimRepository;
+}
+
 export class FindClaimByIdUseCase {
   private readonly repository: ClaimRepository;
 
-  constructor(repository: ClaimRepository) {
+  constructor({ repository }: FindClaimByIdUseCaseDependencies) {
     this.repository = repository;
   }
 

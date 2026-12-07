@@ -30,7 +30,10 @@ describe('UpdateClaimUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new UpdateClaimUseCase(repositories.claims, createDateProviderStub('2027-06-01'));
+    useCase = new UpdateClaimUseCase({
+      repository: repositories.claims,
+      dateProvider: createDateProviderStub('2027-06-01'),
+    });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty());

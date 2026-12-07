@@ -20,7 +20,7 @@ describe('DeleteClaimUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new DeleteClaimUseCase(repositories.claims);
+    useCase = new DeleteClaimUseCase({ repository: repositories.claims });
     await saveProductAggregate(repositories);
   });
 

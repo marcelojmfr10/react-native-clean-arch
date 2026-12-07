@@ -21,7 +21,7 @@ describe('FindRemindersByWarrantyIdUseCase', () => {
 
   beforeEach(async () => {
     repositories = createRepositories(await createTestDatabase());
-    useCase = new FindRemindersByWarrantyIdUseCase(repositories.reminders);
+    useCase = new FindRemindersByWarrantyIdUseCase({ repository: repositories.reminders });
     await repositories.categories.save(createCategory());
     await repositories.products.save(createProduct());
     await repositories.warranties.save(createWarranty());

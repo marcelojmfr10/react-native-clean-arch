@@ -3,11 +3,16 @@ import type { ProductRepository } from '@/products/domain/repositories/product.r
 import { ConflictError, NotFoundError } from '@/shared/domain/errors/domain.errors';
 import { normalizedId } from '@/shared/domain/value-objects/entity-id.value-object';
 
+export interface DeleteCategoryUseCaseDependencies {
+  repository: CategoryRepository;
+  productRepository: ProductRepository;
+}
+
 export class DeleteCategoryUseCase {
   private readonly repository: CategoryRepository;
   private readonly productRepository: ProductRepository;
 
-  constructor(repository: CategoryRepository, productRepository: ProductRepository) {
+  constructor({ repository, productRepository }: DeleteCategoryUseCaseDependencies) {
     this.repository = repository;
     this.productRepository = productRepository;
   }
