@@ -7,11 +7,14 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { Icon } from '@/shared/presentation/components/icon.component';
 import { Text } from '@/shared/presentation/components/text.component';
+import type { IconName } from '@/shared/presentation/constants/icon.constants';
 import { createThemedStyles } from '@/shared/presentation/hooks/use-themed-styles.hook';
 import { useTheme } from '@/shared/presentation/providers/theme.provider';
 
 interface SwitchRowProps {
+  icon: IconName;
   label: string;
   detail: string;
   isMonoDetail?: boolean;
@@ -21,7 +24,15 @@ interface SwitchRowProps {
 }
 
 // Fila de una tarjeta con un interruptor; responde al tocarla en cualquier parte.
-export function SwitchRow({ label, detail, isMonoDetail, isLast, value, onPress }: SwitchRowProps) {
+export function SwitchRow({
+  icon,
+  label,
+  detail,
+  isMonoDetail,
+  isLast,
+  value,
+  onPress,
+}: SwitchRowProps) {
   const styles = useStyles();
   const { colors } = useTheme();
   const progress = useSharedValue(value ? 1 : 0);
@@ -44,6 +55,7 @@ export function SwitchRow({ label, detail, isMonoDetail, isLast, value, onPress 
       aria-checked={value}
       onPress={onPress}
       style={[styles.row, !isLast && styles.divider]}>
+      <Icon name={icon} color={colors.text} />
       <View style={styles.texts}>
         <Text font="sansMedium">{label}</Text>
         <Text

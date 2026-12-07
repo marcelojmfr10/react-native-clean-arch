@@ -8,6 +8,7 @@ import { reminderOffsetOptions } from '@/reminders/domain/entities/reminder.enti
 import { useSettings, useUpdateSettings } from '@/settings/presentation/hooks/use-settings.hook';
 import type { CurrencyCode } from '@/shared/domain/value-objects/money.value-object';
 import { Card } from '@/shared/presentation/components/card.component';
+import { IconText } from '@/shared/presentation/components/icon-text.component';
 import {
   SegmentedControl,
   type Option,
@@ -15,6 +16,7 @@ import {
 import { ScrollScreen } from '@/shared/presentation/components/screen.component';
 import { SwitchRow } from '@/shared/presentation/components/switch-row.component';
 import { Overline, ScreenTitle, Text } from '@/shared/presentation/components/text.component';
+import type { IconName } from '@/shared/presentation/constants/icon.constants';
 import {
   TabBarSpace,
   type ColorScheme,
@@ -67,7 +69,10 @@ export function SettingsScreen() {
     <ScrollScreen gap={20} bottom={TabBarSpace}>
       <ScreenTitle>Ajustes</ScreenTitle>
       <Section title="Preferencias">
-        <Setting label="Moneda" detail={formatMoney({ amountCents: sampleAmountCents, currency })}>
+        <Setting
+          icon="money"
+          label="Moneda"
+          detail={formatMoney({ amountCents: sampleAmountCents, currency })}>
           <SegmentedControl
             variant="card"
             options={currencyOptions}
@@ -77,7 +82,7 @@ export function SettingsScreen() {
             }
           />
         </Setting>
-        <Setting label="Tema" isLast>
+        <Setting icon="theme" label="Tema" isLast>
           <SegmentedControl
             variant="card"
             options={themeOptions}
@@ -87,7 +92,7 @@ export function SettingsScreen() {
         </Setting>
       </Section>
       <Section title="Nuevas compras">
-        <Setting label="Garantía por defecto">
+        <Setting icon="active" label="Garantía por defecto">
           <SegmentedControl
             variant="card"
             options={monthOptions}
@@ -98,6 +103,7 @@ export function SettingsScreen() {
         {reminderOffsetOptions.map((offsetDays, index) => (
           <SwitchRow
             key={offsetDays}
+            icon="reminder"
             label={`Avisar ${offsetDays} días antes`}
             detail="Antes de que venza la garantía"
             isLast={index === reminderOffsetOptions.length - 1}
@@ -108,17 +114,20 @@ export function SettingsScreen() {
       </Section>
       <Section title="Tus datos">
         <ActionRow
+          icon="backup"
           label="Crear respaldo"
           detail={formatPurchaseCount(purchases.length)}
           disabled={isBusy}
           onPress={() => createBackup.mutate()}
         />
         <ActionRow
+          icon="restore"
           label="Restaurar respaldo…"
           disabled={isBusy}
           onPress={() => replacePurchases('Restaurar respaldo', () => restoreBackup.mutate())}
         />
         <ActionRow
+          icon="samples"
           label="Restaurar datos de ejemplo"
           color="danger"
           isLast
@@ -141,18 +150,22 @@ function Section({ title, children }: PropsWithChildren<{ title: string }>) {
   );
 }
 
-function Setting({
-  label,
-  detail,
-  isLast,
-  children,
-}: PropsWithChildren<{ label: string; detail?: string; isLast?: boolean }>) {
+interface SettingProps {
+  icon: IconName;
+  label: string;
+  detail?: string;
+  isLast?: boolean;
+}
+
+function Setting({ icon, label, detail, isLast, children }: PropsWithChildren<SettingProps>) {
   const styles = useStyles();
 
   return (
     <View style={[styles.setting, !isLast && styles.divider]}>
       <View style={styles.labels}>
-        <Text font="sansMedium">{label}</Text>
+        <IconText icon={icon} font="sansMedium">
+          {label}
+        </IconText>
         {detail && (
           <Text font="mono" size={12} color="textMuted">
             {detail}
@@ -165,6 +178,7 @@ function Setting({
 }
 
 interface ActionRowProps {
+  icon: IconName;
   label: string;
   detail?: string;
   color?: ThemeColor;
@@ -173,7 +187,7 @@ interface ActionRowProps {
   onPress: () => void;
 }
 
-function ActionRow({ label, detail, color, isLast, disabled, onPress }: ActionRowProps) {
+function ActionRow({ icon, label, detail, color, isLast, disabled, onPress }: ActionRowProps) {
   const styles = useStyles();
 
   return (
@@ -187,7 +201,9 @@ function ActionRow({ label, detail, color, isLast, disabled, onPress }: ActionRo
         !isLast && styles.divider,
         pressed && styles.pressed,
       ]}>
-      <Text color={color}>{label}</Text>
+      <IconText icon={icon} color={color}>
+        {label}
+      </IconText>
       {detail && (
         <Text font="mono" size={12} color="textMuted">
           {detail}
@@ -201,7 +217,7 @@ const useStyles = createThemedStyles((colors) => ({
   section: { gap: 10 },
   setting: { gap: 9, padding: 14 },
   divider: { borderBottomWidth: 1, borderBottomColor: colors.divider },
-  labels: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 },
+  labels: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   action: { paddingVertical: 15, paddingHorizontal: 14 },
   pressed: { backgroundColor: colors.background },
 }));
