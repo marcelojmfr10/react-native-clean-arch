@@ -1,5 +1,6 @@
 import type { Category } from '@/categories/domain/entities/category.entity';
 import type { Purchase } from '@/purchases/domain/entities/purchase.entity';
+import { Icons, type IconName } from '@/shared/presentation/constants/icon.constants';
 import type { ThemeColor } from '@/shared/presentation/constants/theme.constants';
 import { formatMoney } from '@/shared/presentation/formatters/money.formatter';
 import type {
@@ -29,9 +30,17 @@ export function getWarrantyLabel({ type, provider }: Warranty): string {
   return type === 'extended' ? `Póliza · ${provider}` : 'Meses extra';
 }
 
-// Electrodomésticos → ELE
-export function getCategoryCode({ name }: Category): string {
-  return name.slice(0, 3).toUpperCase();
+const categoryIcons = [
+  'technology',
+  'appliances',
+  'home',
+  'tools',
+  'sports',
+] as const satisfies IconName[];
+
+// La categoría guarda el nombre de un SF Symbol, que solo existe en iOS.
+export function getCategoryIcon({ icon }: Pick<Category, 'icon'>): IconName {
+  return categoryIcons.find((name) => Icons[name].ios === icon) ?? 'other';
 }
 
 export function formatPrice({ product }: Purchase): string {
