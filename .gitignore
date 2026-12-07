@@ -41,3 +41,9 @@ example
 # generated native folders
 /ios
 /android
+
+# Playwright: se ignora lo generado, se suben scripts y tests
+/playwright/**/*
+!/playwright/**/
+!/playwright/**/*.js
+!/playwright/**/*.ts
