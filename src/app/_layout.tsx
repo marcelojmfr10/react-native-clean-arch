@@ -9,6 +9,7 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import materialSymbols from 'expo-symbols/androidWeights/regular';
 import { useEffect, useState } from 'react';
 import { useColorScheme } from 'react-native';
 
@@ -58,8 +59,10 @@ export default function RootLayout() {
     Geist_500Medium,
     GeistMono_400Regular,
     GeistMono_500Medium,
+    // Los iconos de Android y web son una tipografía.
+    [materialSymbols.name]: materialSymbols.font,
   });
-  // Sin las tipografías la app se puede usar igual, con las del sistema.
+  // Sin las tipografías la app se puede usar igual, con las del sistema y sin iconos.
   const isReady = dependencies !== undefined && (fontsLoaded || fontsError !== null);
 
   useEffect(() => {
