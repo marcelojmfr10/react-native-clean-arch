@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { View, StyleSheet } from 'react-native';
 
-import { ThemedText } from './themed-text';
-import { ThemedView } from './themed-view';
+import { ThemedText } from './themed-text.component';
+import { ThemedView } from './themed-view.component';
 
-import { Spacing } from '@/constants/theme';
+import { Spacing } from '@/shared/presentation/constants/theme.constants';
 
 type HintRowProps = {
   title?: string;

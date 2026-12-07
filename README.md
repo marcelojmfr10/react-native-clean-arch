@@ -22,3 +22,13 @@ Será una aplicación enteramente local con SQLite por ahora.
 ## Patrón y arquitectura
 
 - Arquitectura limpia, siguiendo la skill de Clean Architecture. @.claude/skills/clean-architecture
+
+## Procedimientos
+
+1- Ordenar archivos iniciales
+2- Entidades y reglas
+3- Tests de dominio
+4- Contratos de dominio
+5- Implementación de Contratos de dominio
+6- Casos de uso
+7- UI de Productos y Garantías
