@@ -13,7 +13,7 @@ import { useDeletePurchase } from '@/purchases/presentation/hooks/use-purchase-m
 import { usePurchases } from '@/purchases/presentation/hooks/use-purchases.hook';
 import { useSettings } from '@/settings/presentation/hooks/use-settings.hook';
 import { PrimaryButton, TextButton } from '@/shared/presentation/components/button.component';
-import { BackIcon } from '@/shared/presentation/components/icons.component';
+import { Icon } from '@/shared/presentation/components/icon.component';
 import { ScrollScreen } from '@/shared/presentation/components/screen.component';
 import { Overline, Text } from '@/shared/presentation/components/text.component';
 import { formatDate } from '@/shared/presentation/formatters/date.formatter';
@@ -55,7 +55,7 @@ export function PurchaseDetailScreen() {
           accessibilityRole="button"
           onPress={goBack}
           style={({ pressed }) => [styles.back, pressed && styles.pressed]}>
-          <BackIcon color={colors.text} />
+          <Icon name="back" color={colors.text} />
           <Text size={14}>Volver</Text>
         </Pressable>
         {purchase && (

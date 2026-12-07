@@ -15,7 +15,7 @@ import { usePurchases } from '@/purchases/presentation/hooks/use-purchases.hook'
 import { usePurchaseFilters } from '@/purchases/presentation/state/purchase-filters.state';
 import { useSettings } from '@/settings/presentation/hooks/use-settings.hook';
 import { TextButton } from '@/shared/presentation/components/button.component';
-import { SearchIcon } from '@/shared/presentation/components/icons.component';
+import { Icon } from '@/shared/presentation/components/icon.component';
 import {
   ChipPicker,
   SegmentedControl,
@@ -64,7 +64,7 @@ export function PurchasesScreen() {
     <View style={styles.header}>
       <ScreenTitle>Compras</ScreenTitle>
       <View style={styles.search}>
-        <SearchIcon color={colors.textMuted} />
+        <Icon name="search" color={colors.textMuted} />
         <TextInput
           accessibilityLabel="Buscar producto o tienda"
           placeholder="Buscar producto o tienda"
